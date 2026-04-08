@@ -537,7 +537,7 @@
   </div>
 
   <!-- DAY 2 -->
-  <div class="day-card day-2" data-day="2">
+  <div class="day-card day-2 open" data-day="2">
     <div class="day-header" onclick="toggleDay(this)">
       <div class="day-left">
         <div class="day-badge">D2</div>
@@ -561,7 +561,7 @@
           <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" data-links='[{"name":"guide-ua.pdf","url":"landing/guide-ua.pdf"}]'>
+      <div class="task-item" data-links='[{"name":"guide-ua-styled.html","url":"landing/guide-ua-styled.html"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Зверстати PDF з гайдом (UA)</div>
@@ -570,7 +570,7 @@
           <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" data-links='[{"name":"guide-en.pdf","url":"landing/guide-en.pdf"}]'>
+      <div class="task-item" data-links='[{"name":"guide-en-styled.html","url":"landing/guide-en-styled.html"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Зверстати PDF з гайдом (EN)</div>
@@ -579,7 +579,7 @@
           <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" data-links='[{"name":"preview.pdf","url":"landing/preview.pdf"}]'>
+      <div class="task-item" data-links='[{"name":"preview.html","url":"landing/preview.html"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Створити превʼю (перші 3 сторінки)</div>
@@ -619,7 +619,7 @@
   </div>
 
   <!-- DAY 3 -->
-  <div class="day-card day-3" data-day="3">
+  <div class="day-card day-3 open" data-day="3">
     <div class="day-header" onclick="toggleDay(this)">
       <div class="day-left">
         <div class="day-badge">D3</div>
@@ -634,7 +634,7 @@
       </div>
     </div>
     <div class="day-tasks">
-      <div class="task-item" data-links='[{"name":"ads-creatives/","url":"ads"}]'>
+      <div class="task-item" data-links='[{"name":"feed-1","url":"ads/banner-feed-1.html"},{"name":"feed-2","url":"ads/banner-feed-2.html"},{"name":"feed-3","url":"ads/banner-feed-3.html"},{"name":"story-1","url":"ads/banner-story-1.html"},{"name":"story-2","url":"ads/banner-story-2.html"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Створити рекламні креативи (зображення)</div>
@@ -743,7 +743,7 @@
   // --- Config ---
   const REPO = 'https://github.com/criptomtp/knopka-bablo/blob/main/';
   // Tasks indexed 0-19 across all 3 days. Updated by dev when actually done.
-  const COMPLETED = [0, 1, 2, 3, 4, 5]; // D1: all 6 tasks done
+  const COMPLETED = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]; // D1+D2+D3 docs done. 18,19 = manual launch steps
 
   function init() {
     document.querySelectorAll('.task-item').forEach((item, i) => {

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>Кнопка Бабло — FOMO</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0a0a0f;
+    position: relative;
+  }
+
+  .bg-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.15), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.1), transparent 50%);
+    z-index: 0;
+  }
+
+  .scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.6), transparent);
+    z-index: 2;
+    animation: scan 3s linear infinite;
+  }
+
+  @keyframes scan {
+    0% { top: 0; }
+    100% { top: 1080px; }
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 55px 65px;
+  }
+
+  .top {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.35);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .headline {
+    font-size: 50px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .headline .accent {
+    background: linear-gradient(135deg, #8b5cf6, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .journey {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .journey-from, .journey-to {
+    font-size: 42px;
+    font-weight: 900;
+  }
+
+  .journey-from { color: rgba(255, 255, 255, 0.4); }
+  .journey-to { color: #10b981; text-shadow: 0 0 30px rgba(16, 185, 129, 0.5); }
+
+  .journey-arrow {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.2), #10b981);
+    position: relative;
+  }
+  .journey-arrow::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: -5px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid #10b981;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+  }
+
+  .journey-time {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 600;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .tool-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 18px 22px;
+  }
+
+  .tool-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .tool-item:nth-child(1) .tool-icon { background: linear-gradient(135deg, #10b981, #059669); }
+  .tool-item:nth-child(2) .tool-icon { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+  .tool-item:nth-child(3) .tool-icon { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .tool-item:nth-child(4) .tool-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .tool-item:nth-child(5) .tool-icon { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .tool-item:nth-child(6) .tool-icon { background: linear-gradient(135deg, #ec4899, #db2777); }
+  .tool-item:nth-child(7) .tool-icon { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+  .tool-item:nth-child(8) .tool-icon { background: linear-gradient(135deg, #84cc16, #65a30d); }
+
+  .tool-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .tool-sub {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 400;
+  }
+
+  .bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 20px;
+  }
+
+  .urgency {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 12px;
+    padding: 14px 22px;
+    animation: urgencyPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes urgencyPulse {
+    0%, 100% { border-color: rgba(239, 68, 68, 0.25); }
+    50% { border-color: rgba(239, 68, 68, 0.6); }
+  }
+
+  .urgency-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ef4444;
+    animation: blink 1s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .urgency-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ef4444;
+  }
+
+  .price-badge {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    padding: 18px 48px;
+    border-radius: 60px;
+    font-size: 36px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 4px 30px rgba(139, 92, 246, 0.4);
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="scan-line"></div>
+
+  <div class="content">
+    <div class="top">
+      <div class="brand">Кнопка Бабло</div>
+      <h1 class="headline"><span class="accent">AI змінює все.</span><br>Ти готовий?</h1>
+      <div class="journey">
+        <div class="journey-from">$0</div>
+        <div class="journey-arrow"></div>
+        <div class="journey-to">$100</div>
+        <div class="journey-time">за 1 тиждень</div>
+      </div>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-item">
+        <div class="tool-icon">&#x1F916;</div>
+        <div>
+          <div class="tool-name">ChatGPT</div>
+          <div class="tool-sub">Контент та копірайтинг</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">&#x1F3A8;</div>
+        <div>
+          <div class="tool-name">Midjourney</div>
+          <div class="tool-sub">AI-дизайн та арт</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">&#x1F4DD;</div>
+        <div>
+          <div class="tool-name">Claude AI</div>
+          <div class="tool-sub">Аналітика та тексти</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">&#x1F3AC;</div>
+        <div>
+          <div class="tool-name">Runway</div>
+          <div class="tool-sub">AI-відео контент</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">&#x1F50A;</div>
+        <div>
+          <div class="tool-name">ElevenLabs</div>
+          <div class="tool-sub">AI-озвучка</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">&#x1F4CA;</div>
+        <div>
+          <div class="tool-name">Canva AI</div>
+          <div class="tool-sub">Графіка та презентації</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">&#x1F680;</div>
+        <div>
+          <div class="tool-name">Jasper</div>
+          <div class="tool-sub">Маркетинг тексти</div>
+        </div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-icon">&#x2728;</div>
+        <div>
+          <div class="tool-name">+3 бонуси</div>
+          <div class="tool-sub">Секретні інструменти</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="urgency">
+        <div class="urgency-dot"></div>
+        <div class="urgency-text">Ціна зросте через 48 год</div>
+      </div>
+      <div class="price-badge">$9.99</div>
+    </div>
+  </div>
+</body>
+</html>

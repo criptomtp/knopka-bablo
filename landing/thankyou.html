@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дякуємо за покупку! | Кнопка Бабло</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--card:#12121a;--accent:#6c5ce7;--green:#00b894;
+  --text:#dfe6e9;--text-dim:#a0a8b0;--accent-glow:rgba(108,92,231,.25);
+  --green-glow:rgba(0,184,148,.2);--radius:14px;
+}
+html{font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none}
+
+/* HEADER */
+.header{background:rgba(10,10,15,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(108,92,231,.12);padding:0 24px}
+.header-inner{max-width:600px;margin:0 auto;display:flex;align-items:center;justify-content:center;height:60px}
+.logo{font-weight:800;font-size:1.15rem}
+.logo span{color:var(--accent)}
+
+/* MAIN */
+.main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.thank-card{max-width:540px;width:100%;text-align:center}
+
+/* CHECKMARK ANIMATION */
+.check-wrap{width:100px;height:100px;margin:0 auto 32px;position:relative}
+.check-circle{width:100px;height:100px;border-radius:50%;background:var(--green-glow);border:3px solid var(--green);display:flex;align-items:center;justify-content:center;animation:scaleIn .5s cubic-bezier(.25,.46,.45,.94) forwards}
+.check-svg{width:48px;height:48px}
+.check-path{stroke:var(--green);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-dasharray:50;stroke-dashoffset:50;animation:drawCheck .4s .5s ease forwards}
+@keyframes scaleIn{0%{transform:scale(0);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes drawCheck{to{stroke-dashoffset:0}}
+
+/* CONFETTI PARTICLES */
+.confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:10}
+.confetti-piece{position:absolute;width:10px;height:10px;border-radius:2px;top:-20px;animation:confettiFall 3s ease-in forwards}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(100vh) rotate(720deg);opacity:0}
+}
+
+/* CONTENT */
+.thank-title{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:900;margin-bottom:12px}
+.thank-sub{color:var(--text-dim);font-size:1.05rem;margin-bottom:32px}
+.email-notice{background:var(--card);border:1px solid rgba(108,92,231,.15);border-radius:12px;padding:16px 20px;margin-bottom:32px;display:flex;align-items:center;gap:12px;text-align:left}
+.email-icon{font-size:1.6rem;flex-shrink:0}
+.email-text{font-size:.9rem;color:var(--text-dim)}
+.email-text strong{color:var(--text);font-weight:600}
+
+/* DOWNLOAD BUTTON */
+.download-btn{display:inline-block;background:linear-gradient(135deg,var(--green),#55efc4);color:#0a0a0f;padding:18px 44px;border-radius:12px;font-size:1.15rem;font-weight:700;transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;margin-bottom:40px}
+.download-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--green-glow);color:#0a0a0f}
+
+/* STEPS */
+.steps-title{font-size:1.1rem;font-weight:700;margin-bottom:20px;color:var(--accent)}
+.steps{display:flex;flex-direction:column;gap:16px;text-align:left;max-width:400px;margin:0 auto}
+.step{background:var(--card);border-radius:12px;padding:20px;display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(255,255,255,.04)}
+.step-num{width:36px;height:36px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0}
+.step-content h3{font-weight:700;font-size:.95rem;margin-bottom:2px}
+.step-content p{color:var(--text-dim);font-size:.88rem}
+
+/* FOOTER */
+.footer{text-align:center;padding:24px;color:var(--text-dim);font-size:.8rem;border-top:1px solid rgba(255,255,255,.04)}
+
+@media(max-width:540px){
+  .main{padding:24px 16px}
+  .email-notice{flex-direction:column;text-align:center;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- CONFETTI -->
+<div class="confetti" id="confetti"></div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo"><span>Кнопка</span> Бабло</div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="thank-card">
+
+    <!-- ANIMATED CHECKMARK -->
+    <div class="check-wrap">
+      <div class="check-circle">
+        <svg class="check-svg" viewBox="0 0 48 48">
+          <path class="check-path" d="M12 24 L21 33 L36 15"/>
+        </svg>
+      </div>
+    </div>
+
+    <h1 class="thank-title">Дякуємо за покупку!</h1>
+    <p class="thank-sub">Ваш гайд готовий до завантаження</p>
+
+    <!-- EMAIL NOTICE -->
+    <div class="email-notice">
+      <div class="email-icon">&#x1F4E7;</div>
+      <div class="email-text"><strong>Перевірте вашу пошту!</strong><br>Ми також надіслали посилання на завантаження на ваш email.</div>
+    </div>
+
+    <!-- DOWNLOAD BUTTON -->
+    <a href="guide-ua-styled.html" class="download-btn">Завантажити PDF</a>
+
+    <!-- NEXT STEPS -->
+    <div class="steps-title">Що робити далі?</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Прочитайте гайд</h3>
+          <p>Виділіть 30-40 хвилин та уважно прочитайте весь матеріал від початку до кінця.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Оберіть один інструмент</h3>
+          <p>Виберіть AI-інструмент, який вам найбільше підходить, та сфокусуйтеся на ньому.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Почніть заробляти</h3>
+          <p>Виконайте перші завдання за інструкцією. Перші $100 можуть бути вже за тиждень!</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  Кнопка Бабло &copy; 2026. Всі права захищені.
+</footer>
+
+<script>
+// Confetti animation
+(function(){
+  var container=document.getElementById('confetti');
+  var colors=['#6c5ce7','#a29bfe','#00b894','#55efc4','#fdcb6e','#e17055','#74b9ff'];
+  for(var i=0;i<50;i++){
+    var piece=document.createElement('div');
+    piece.className='confetti-piece';
+    piece.style.left=Math.random()*100+'%';
+    piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDelay=Math.random()*2+'s';
+    piece.style.animationDuration=(2+Math.random()*2)+'s';
+    piece.style.width=(6+Math.random()*8)+'px';
+    piece.style.height=(6+Math.random()*8)+'px';
+    if(Math.random()>0.5) piece.style.borderRadius='50%';
+    container.appendChild(piece);
+  }
+  setTimeout(function(){container.remove();},5000);
+})();
+</script>
+
+</body>
+</html>

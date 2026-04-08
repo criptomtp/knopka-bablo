@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Як заробити перші $100 з AI-інструментами — Превью | Кнопка Бабло</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ===================== COVER PAGE ===================== */
+        .cover-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(160deg, #0a0a0f 0%, #0d0d1a 30%, #1a1a2e 60%, #16213e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-page .dot-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, rgba(85, 239, 196, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .cover-page .glow {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(80px);
+        }
+
+        .cover-page .glow-1 {
+            width: 300px;
+            height: 300px;
+            top: -50px;
+            right: 10%;
+            background: rgba(85, 239, 196, 0.06);
+        }
+
+        .cover-page .glow-2 {
+            width: 250px;
+            height: 250px;
+            bottom: 10%;
+            left: 5%;
+            background: rgba(108, 92, 231, 0.06);
+        }
+
+        .cover-page .circle-deco {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(85, 239, 196, 0.08);
+            pointer-events: none;
+        }
+
+        .cover-page .circle-deco-1 {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -80px;
+        }
+
+        .cover-page .circle-deco-2 {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            left: -150px;
+            border-color: rgba(108, 92, 231, 0.06);
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            padding: 40px;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border: 1px solid rgba(85, 239, 196, 0.3);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #55efc4;
+            margin-bottom: 50px;
+            background: rgba(85, 239, 196, 0.05);
+        }
+
+        .cover-dollar {
+            font-size: 140px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #55efc4 0%, #00b894 50%, #55efc4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 40px rgba(85, 239, 196, 0.3));
+        }
+
+        .cover-title {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .cover-subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .cover-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #55efc4, transparent);
+            margin: 40px auto;
+        }
+
+        .cover-author {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.35);
+            letter-spacing: 1px;
+        }
+
+        .cover-author strong {
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+        }
+
+        .cover-footer {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 10;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 2px;
+        }
+
+        .preview-badge-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .preview-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            background: rgba(255, 184, 0, 0.15);
+            border: 1px solid rgba(255, 184, 0, 0.3);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #ffb800;
+        }
+
+        /* ===================== MAIN CONTENT ===================== */
+        .guide-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        /* ===================== TABLE OF CONTENTS ===================== */
+        .toc {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .toc h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .toc ol {
+            list-style: none;
+            counter-reset: toc-counter;
+        }
+
+        .toc ol li {
+            counter-increment: toc-counter;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .toc ol li:last-child {
+            border-bottom: none;
+        }
+
+        .toc ol li a,
+        .toc ol li span {
+            color: #e0e0e0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: color 0.2s;
+        }
+
+        .toc ol li a:hover {
+            color: #55efc4;
+        }
+
+        .toc ol li a::before,
+        .toc ol li span::before {
+            content: counter(toc-counter) ".";
+            font-weight: 700;
+            color: #55efc4;
+            min-width: 30px;
+            font-size: 14px;
+        }
+
+        .toc ol li.locked span {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .toc ol li.locked span::before {
+            color: rgba(85, 239, 196, 0.3);
+        }
+
+        .toc ol li.locked span::after {
+            content: '🔒';
+            margin-left: auto;
+            font-size: 12px;
+        }
+
+        /* ===================== TYPOGRAPHY ===================== */
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            margin-top: 80px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid rgba(85, 239, 196, 0.2);
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 40px;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #55efc4;
+            margin-top: 32px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #c8c8d0;
+        }
+
+        strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 60px 0;
+        }
+
+        /* ===================== LISTS ===================== */
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #c8c8d0;
+        }
+
+        li strong {
+            color: #fff;
+        }
+
+        /* ===================== BLOCKQUOTES ===================== */
+        blockquote {
+            border-left: 3px solid #55efc4;
+            padding: 16px 24px;
+            margin: 20px 0;
+            background: rgba(85, 239, 196, 0.04);
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #b0b0b8;
+        }
+
+        /* ===================== SECTION FOOTER ===================== */
+        .section-footer {
+            text-align: center;
+            padding: 20px 0;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        /* ===================== BLURRED / LOCKED SECTION ===================== */
+        .locked-content {
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .locked-preview {
+            filter: blur(6px);
+            -webkit-filter: blur(6px);
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.5;
+            max-height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .locked-preview::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(transparent, #0a0a0f);
+            pointer-events: none;
+        }
+
+        .locked-overlay {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 60px 30px;
+            margin-top: -100px;
+        }
+
+        .locked-overlay .lock-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(85, 239, 196, 0.1);
+            border: 2px solid rgba(85, 239, 196, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 28px;
+        }
+
+        .locked-overlay h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 16px;
+            margin-top: 0;
+        }
+
+        .locked-overlay .locked-desc {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 12px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .locked-overlay .locked-chapters {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 48px;
+            background: linear-gradient(135deg, #55efc4 0%, #00b894 100%);
+            color: #0a0a0f;
+            font-weight: 700;
+            font-size: 18px;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 24px rgba(85, 239, 196, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(85, 239, 196, 0.4);
+        }
+
+        .cta-price {
+            display: block;
+            margin-top: 16px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .cta-guarantee {
+            display: block;
+            margin-top: 8px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* ===================== BOTTOM FOOTER ===================== */
+        .page-footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover-page">
+    <div class="dot-grid"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="circle-deco circle-deco-1"></div>
+    <div class="circle-deco circle-deco-2"></div>
+
+    <div class="cover-content">
+        <div class="preview-badge-wrapper">
+            <span class="preview-badge">Безкоштовне превью</span>
+        </div>
+        <div class="cover-badge">Практичний покроковий гайд</div>
+        <div class="cover-dollar">$100</div>
+        <div class="cover-title">Як заробити перші $100 з AI-інструментами</div>
+        <p class="cover-subtitle">10 перевірених способів. Реальні цифри. Покрокові інструкції.</p>
+        <div class="cover-divider"></div>
+        <p class="cover-author">
+            <strong>Команда "Кнопка Бабло"</strong><br>
+            Версія 1.0 &mdash; Квітень 2026
+        </p>
+    </div>
+
+    <div class="cover-footer">Кнопка Бабло &copy; 2026</div>
+</div>
+
+<!-- ==================== GUIDE CONTENT ==================== -->
+<div class="guide-wrapper">
+
+    <!-- TABLE OF CONTENTS -->
+    <nav class="toc">
+        <h2>Зміст</h2>
+        <ol>
+            <li><a href="#ch1">Вступ</a></li>
+            <li><a href="#ch2">Для кого цей гайд</a></li>
+            <li><a href="#ch3">Як влаштований заробіток з AI</a></li>
+            <li class="locked"><span>Інструмент #1: ChatGPT — копірайтинг та контент</span></li>
+            <li class="locked"><span>Інструмент #2: Midjourney — продаж зображень</span></li>
+            <li class="locked"><span>Інструмент #3: ElevenLabs — озвучка та аудіо</span></li>
+            <li class="locked"><span>Інструмент #4: Canva AI — дизайн на замовлення</span></li>
+            <li class="locked"><span>Інструмент #5: Runway ML — відеомонтаж</span></li>
+            <li class="locked"><span>Інструмент #6: Claude — аналітика та дослідження</span></li>
+            <li class="locked"><span>Інструмент #7: Synthesia — AI-відео для бізнесу</span></li>
+            <li class="locked"><span>Інструмент #8: Jasper — маркетингові тексти</span></li>
+            <li class="locked"><span>Інструмент #9: Descript — подкасти та відео</span></li>
+            <li class="locked"><span>Інструмент #10: Notion AI — продуктивність та фріланс</span></li>
+            <li class="locked"><span>Швидкий старт: чеклист перших кроків</span></li>
+            <li class="locked"><span>Поширені помилки новачків</span></li>
+            <li class="locked"><span>Висновок та наступні кроки</span></li>
+        </ol>
+    </nav>
+
+    <!-- ==================== CHAPTER 1: ВСТУП ==================== -->
+    <h1 id="ch1">1. Вступ</h1>
+
+    <p>Штучний інтелект — це не майбутнє. Це сьогодення. Прямо зараз тисячі людей по всьому світу заробляють реальні гроші, використовуючи AI-інструменти. І мова не про програмістів чи технічних спеціалістів — мова про звичайних людей, які навчились правильно використовувати ці інструменти.</p>
+
+    <p>Цей гайд — не теорія. Це практичний план дій. Кожен інструмент, який ми розглядаємо, має конкретний сценарій заробітку з реальними цифрами. Ми не обіцяємо мільйони за день — ми показуємо, як зробити перші $100, а потім масштабувати.</p>
+
+    <p><strong>Чому саме $100?</strong> Тому що це реалістична перша ціль. Коли ви заробите перші $100 з AI, ви зрозумієте механіку. Після цього шлях до $1000 і далі стає значно простішим.</p>
+
+    <p><strong>Що вам потрібно для старту:</strong></p>
+    <ul>
+        <li>Комп'ютер або ноутбук з інтернетом</li>
+        <li>2-3 години вільного часу на день</li>
+        <li>Готовність вчитися та експериментувати</li>
+        <li>$0-$20 початкових інвестицій (більшість інструментів мають безкоштовний період)</li>
+    </ul>
+
+    <p><strong>Що ви отримаєте після проходження гайду:</strong></p>
+    <ul>
+        <li>10 перевірених способів заробітку з AI</li>
+        <li>Покрокові інструкції для кожного способу</li>
+        <li>Реальні цифри та очікування</li>
+        <li>Чеклист для швидкого старту</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- ==================== CHAPTER 2: ДЛЯ КОГО ==================== -->
+    <h1 id="ch2">2. Для кого цей гайд</h1>
+
+    <p>Цей гайд створений для вас, якщо ви:</p>
+
+    <p><strong>Студент або молодий спеціаліст</strong> — хочете підробляти, не прив'язуючись до офісу. AI-інструменти дозволяють працювати з будь-якої точки світу у вільний від навчання час.</p>
+
+    <p><strong>Фрілансер</strong> — вже працюєте онлайн, але хочете збільшити дохід та автоматизувати рутинні задачі. AI допомагає робити за 1 годину те, що раніше займало 5.</p>
+
+    <p><strong>Підприємець-початківець</strong> — шукаєте ідеї для бізнесу з мінімальними вкладеннями. AI знижує поріг входу в десятки індустрій.</p>
+
+    <p><strong>Мама у декреті / людина на віддаленій роботі</strong> — хочете додатковий дохід, працюючи з дому в зручний час.</p>
+
+    <p><strong>Будь-хто, хто готовий до змін</strong> — ви бачите, як AI змінює світ, і хочете бути серед тих, хто на цьому заробляє, а не серед тих, кого це замінить.</p>
+
+    <h3>Що НЕ потрібно для старту</h3>
+
+    <ul>
+        <li>НЕ потрібно вміти програмувати</li>
+        <li>НЕ потрібна технічна освіта</li>
+        <li>НЕ потрібен великий стартовий капітал</li>
+        <li>НЕ потрібен досвід роботи з AI</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- ==================== CHAPTER 3: ЯК ВЛАШТОВАНИЙ ЗАРОБІТОК ==================== -->
+    <h1 id="ch3">3. Як влаштований заробіток з AI</h1>
+
+    <p>Перш ніж переходити до конкретних інструментів, давайте розберемось у базових моделях заробітку:</p>
+
+    <h2>Модель 1: Послуги на замовлення (фріланс)</h2>
+
+    <p>Ви використовуєте AI-інструменти для виконання замовлень клієнтів. Наприклад, клієнт платить $50 за статтю — ви пишете її з допомогою ChatGPT за 30 хвилин замість 4 годин.</p>
+
+    <p><strong>Середній дохід:</strong> $500-$3000/міс<br>
+    <strong>Час на старт:</strong> 1-2 тижні</p>
+
+    <h2>Модель 2: Цифрові продукти</h2>
+
+    <p>Ви створюєте продукти один раз і продаєте їх багаторазово: шаблони, курси, зображення, аудіо. AI прискорює створення в 5-10 разів.</p>
+
+    <p><strong>Середній дохід:</strong> $200-$5000/міс (пасивний)<br>
+    <strong>Час на старт:</strong> 2-4 тижні</p>
+
+    <h2>Модель 3: Контент-маркетинг</h2>
+
+    <p>Ви створюєте контент (блог, YouTube, соціальні мережі) з допомогою AI і монетизуєте через рекламу, партнерки або спонсорство.</p>
+
+    <p><strong>Середній дохід:</strong> $100-$2000/міс<br>
+    <strong>Час на старт:</strong> 1-3 місяці</p>
+
+    <h2>Модель 4: AI-автоматизація для бізнесу</h2>
+
+    <p>Ви допомагаєте малому бізнесу впроваджувати AI: чат-боти, автоматизація email, генерація контенту.</p>
+
+    <p><strong>Середній дохід:</strong> $1000-$10000/міс<br>
+    <strong>Час на старт:</strong> 2-4 тижні</p>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+
+    <!-- ==================== BLURRED / LOCKED SECTION ==================== -->
+    <div class="locked-content">
+        <div class="locked-preview">
+            <hr>
+            <h1>4. Інструмент #1: ChatGPT — копірайтинг та контент</h1>
+            <h2>Що це</h2>
+            <p>ChatGPT від OpenAI — найпотужніший текстовий AI-асистент. Він може писати статті, пости для соцмереж, email-розсилки, описи товарів, сценарії — будь-який текстовий контент.</p>
+            <h2>Сценарій заробітку: Копірайтинг на фрілансі</h2>
+            <h3>Скільки можна заробити</h3>
+            <p>Стаття для блогу (1000 слів) — $15-$30 за 30-45 хв. Пост для Instagram — $5-$10 за 10-15 хв. Email-розсилка — $10-$25 за 20-30 хв. Опис товару — $3-$8 за 5-10 хв.</p>
+            <p>Реалістична ціль: $100 за перший тиждень</p>
+            <h3>Покрокова інструкція</h3>
+            <p>Крок 1: Створіть акаунт ChatGPT. Перейдіть на chat.openai.com. Зареєструйтесь (безкоштовна версія достатня для старту).</p>
+            <p>Крок 2: Навчіться писати промпти. Хороший промпт включає тему, цільову аудиторію, тон, обсяг та ключові слова.</p>
+            <p>Крок 3: Створіть портфоліо з 3-5 прикладів статей у різних нішах.</p>
+            <p>Крок 4: Зареєструйтесь на фріланс-платформах: Upwork, Fiverr, Freelancehunt.</p>
+            <p>Крок 5: Почніть приймати замовлення — подавайтесь на 5-10 вакансій щодня.</p>
+            <h1>5. Інструмент #2: Midjourney — продаж зображень</h1>
+            <p>Midjourney — AI-генератор зображень, який створює фотореалістичні та художні картинки за текстовим описом.</p>
+        </div>
+
+        <div class="locked-overlay">
+            <div class="lock-icon">&#128274;</div>
+            <h2>Хочете дізнатись більше?</h2>
+            <p class="locked-desc">Отримайте повний гайд з усіма 10 інструментами, покроковими інструкціями та чеклистом для швидкого старту</p>
+            <p class="locked-chapters">
+                Ви переглянули 3 з 16 розділів.<br>
+                Ще 10 інструментів з конкретними сценаріями заробітку чекають на вас.
+            </p>
+            <a href="index.html" class="cta-button">
+                Отримати повний гайд за $9.99
+            </a>
+            <span class="cta-price">Одноразова оплата. Доступ назавжди.</span>
+            <span class="cta-guarantee">30-денна гарантія повернення коштів</span>
+        </div>
+    </div>
+
+    <!-- BOTTOM FOOTER -->
+    <div class="page-footer">
+        &copy; 2026 Кнопка Бабло. Всі права захищено.
+    </div>
+
+</div>
+
+</body>
+</html>

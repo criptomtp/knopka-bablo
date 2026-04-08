@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Як заробити перші $100 з AI-інструментами | Кнопка Бабло</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ===================== COVER PAGE ===================== */
+        .cover-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(160deg, #0a0a0f 0%, #0d0d1a 30%, #1a1a2e 60%, #16213e 100%);
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+        }
+
+        .cover-page .dot-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, rgba(85, 239, 196, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .cover-page .glow {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(80px);
+        }
+
+        .cover-page .glow-1 {
+            width: 300px;
+            height: 300px;
+            top: -50px;
+            right: 10%;
+            background: rgba(85, 239, 196, 0.06);
+        }
+
+        .cover-page .glow-2 {
+            width: 250px;
+            height: 250px;
+            bottom: 10%;
+            left: 5%;
+            background: rgba(108, 92, 231, 0.06);
+        }
+
+        .cover-page .circle-deco {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(85, 239, 196, 0.08);
+            pointer-events: none;
+        }
+
+        .cover-page .circle-deco-1 {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -80px;
+        }
+
+        .cover-page .circle-deco-2 {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            left: -150px;
+            border-color: rgba(108, 92, 231, 0.06);
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            padding: 40px;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border: 1px solid rgba(85, 239, 196, 0.3);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #55efc4;
+            margin-bottom: 50px;
+            background: rgba(85, 239, 196, 0.05);
+        }
+
+        .cover-dollar {
+            font-size: 140px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #55efc4 0%, #00b894 50%, #55efc4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 40px rgba(85, 239, 196, 0.3));
+        }
+
+        .cover-title {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .cover-subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .cover-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #55efc4, transparent);
+            margin: 40px auto;
+        }
+
+        .cover-author {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.35);
+            letter-spacing: 1px;
+        }
+
+        .cover-author strong {
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+        }
+
+        .cover-footer {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 10;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 2px;
+        }
+
+        /* ===================== MAIN CONTENT ===================== */
+        .guide-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        /* ===================== TABLE OF CONTENTS ===================== */
+        .toc {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            page-break-after: always;
+        }
+
+        .toc h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .toc ol {
+            list-style: none;
+            counter-reset: toc-counter;
+        }
+
+        .toc ol li {
+            counter-increment: toc-counter;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .toc ol li:last-child {
+            border-bottom: none;
+        }
+
+        .toc ol li a {
+            color: #e0e0e0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: color 0.2s;
+        }
+
+        .toc ol li a:hover {
+            color: #55efc4;
+        }
+
+        .toc ol li a::before {
+            content: counter(toc-counter) ".";
+            font-weight: 700;
+            color: #55efc4;
+            min-width: 30px;
+            font-size: 14px;
+        }
+
+        /* ===================== TYPOGRAPHY ===================== */
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            margin-top: 80px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid rgba(85, 239, 196, 0.2);
+            page-break-before: always;
+        }
+
+        h1:first-of-type {
+            page-break-before: auto;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 40px;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #55efc4;
+            margin-top: 32px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #c8c8d0;
+        }
+
+        strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 60px 0;
+        }
+
+        /* ===================== LISTS ===================== */
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #c8c8d0;
+        }
+
+        li strong {
+            color: #fff;
+        }
+
+        /* ===================== CHECKLIST ===================== */
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .checklist li::before {
+            content: '';
+            display: inline-block;
+            min-width: 20px;
+            height: 20px;
+            border: 2px solid rgba(85, 239, 196, 0.4);
+            border-radius: 4px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        /* ===================== TABLES ===================== */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 24px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead th {
+            background: rgba(85, 239, 196, 0.1);
+            color: #55efc4;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(85, 239, 196, 0.15);
+        }
+
+        tbody td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #c8c8d0;
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        tbody tr:hover {
+            background: rgba(85, 239, 196, 0.03);
+        }
+
+        /* ===================== BLOCKQUOTES ===================== */
+        blockquote {
+            border-left: 3px solid #55efc4;
+            padding: 16px 24px;
+            margin: 20px 0;
+            background: rgba(85, 239, 196, 0.04);
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #b0b0b8;
+        }
+
+        /* ===================== INFO BOXES ===================== */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(85, 239, 196, 0.08), rgba(85, 239, 196, 0.03));
+            border: 1px solid rgba(85, 239, 196, 0.15);
+            border-radius: 10px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            color: #55efc4;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        /* ===================== PAGE FOOTER ===================== */
+        .page-footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 13px;
+        }
+
+        .section-footer {
+            text-align: center;
+            padding: 20px 0;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        /* ===================== FINAL CTA ===================== */
+        .final-section {
+            text-align: center;
+            padding: 40px;
+            background: rgba(85, 239, 196, 0.04);
+            border: 1px solid rgba(85, 239, 196, 0.1);
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+
+        .final-section p {
+            font-size: 20px;
+            font-weight: 700;
+            color: #55efc4;
+        }
+
+        /* ===================== NUMBERED LIST FOR ACTION PLAN ===================== */
+        .action-list {
+            list-style: none;
+            padding-left: 0;
+            counter-reset: action-counter;
+        }
+
+        .action-list li {
+            counter-increment: action-counter;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 12px 0;
+        }
+
+        .action-list li::before {
+            content: counter(action-counter);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(85, 239, 196, 0.15);
+            color: #55efc4;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        /* ===================== PRINT STYLES ===================== */
+        @media print {
+            body {
+                background: #fff !important;
+                color: #1a1a1a !important;
+                font-size: 11pt;
+                line-height: 1.6;
+            }
+
+            .cover-page {
+                background: #fff !important;
+                color: #1a1a1a !important;
+                border-bottom: 3px solid #000;
+            }
+
+            .cover-page .dot-grid,
+            .cover-page .glow,
+            .cover-page .circle-deco {
+                display: none !important;
+            }
+
+            .cover-dollar {
+                -webkit-text-fill-color: #00b894 !important;
+                color: #00b894 !important;
+                filter: none !important;
+                font-size: 100px;
+            }
+
+            .cover-title {
+                color: #1a1a1a !important;
+            }
+
+            .cover-subtitle {
+                color: #666 !important;
+            }
+
+            .cover-badge {
+                color: #00b894 !important;
+                border-color: #00b894 !important;
+            }
+
+            .cover-author, .cover-author strong {
+                color: #666 !important;
+            }
+
+            .cover-footer {
+                color: #999 !important;
+            }
+
+            .guide-wrapper {
+                padding: 20px 0;
+            }
+
+            h1 {
+                color: #1a1a1a !important;
+                border-bottom-color: #00b894 !important;
+                font-size: 22pt;
+            }
+
+            h2 {
+                color: #1a1a1a !important;
+                font-size: 16pt;
+            }
+
+            h3 {
+                color: #00b894 !important;
+                font-size: 13pt;
+            }
+
+            p, li, td {
+                color: #333 !important;
+            }
+
+            strong {
+                color: #1a1a1a !important;
+            }
+
+            .toc {
+                background: #f8f8f8 !important;
+                border-color: #ddd !important;
+            }
+
+            .toc h2 {
+                color: #1a1a1a !important;
+            }
+
+            .toc ol li a {
+                color: #333 !important;
+            }
+
+            .toc ol li a::before {
+                color: #00b894 !important;
+            }
+
+            .toc ol li {
+                border-bottom-color: #eee !important;
+            }
+
+            table {
+                border: 1px solid #ddd !important;
+            }
+
+            thead th {
+                background: #f0f0f0 !important;
+                color: #1a1a1a !important;
+                border-bottom-color: #ccc !important;
+            }
+
+            tbody td {
+                border-bottom-color: #eee !important;
+                color: #333 !important;
+            }
+
+            tbody tr:nth-child(even) {
+                background: #f8f8f8 !important;
+            }
+
+            tbody tr:hover {
+                background: transparent !important;
+            }
+
+            blockquote {
+                border-left-color: #00b894 !important;
+                background: #f8f8f8 !important;
+                color: #555 !important;
+            }
+
+            .highlight-box {
+                background: #f0faf5 !important;
+                border-color: #00b894 !important;
+            }
+
+            .highlight-box p {
+                color: #00b894 !important;
+            }
+
+            .checklist li::before {
+                border-color: #00b894 !important;
+            }
+
+            .final-section {
+                background: #f0faf5 !important;
+                border-color: #00b894 !important;
+            }
+
+            .final-section p {
+                color: #00b894 !important;
+            }
+
+            .action-list li::before {
+                background: #e0f5ee !important;
+                color: #00b894 !important;
+            }
+
+            .page-footer {
+                color: #999 !important;
+                border-top-color: #ddd !important;
+            }
+
+            .section-footer {
+                color: #bbb !important;
+            }
+
+            hr {
+                background: #ddd !important;
+            }
+
+            .table-wrapper {
+                border-color: #ddd !important;
+            }
+
+            a {
+                color: inherit !important;
+                text-decoration: none !important;
+            }
+
+            @page {
+                size: A4;
+                margin: 2cm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover-page">
+    <div class="dot-grid"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="circle-deco circle-deco-1"></div>
+    <div class="circle-deco circle-deco-2"></div>
+
+    <div class="cover-content">
+        <div class="cover-badge">Практичний покроковий гайд</div>
+        <div class="cover-dollar">$100</div>
+        <h1 class="cover-title" style="margin-top:0; border-bottom:none; page-break-before:auto;">Як заробити перші $100 з AI-інструментами</h1>
+        <p class="cover-subtitle">10 перевірених способів. Реальні цифри. Покрокові інструкції.</p>
+        <div class="cover-divider"></div>
+        <p class="cover-author">
+            <strong>Команда "Кнопка Бабло"</strong><br>
+            Версія 1.0 &mdash; Квітень 2026
+        </p>
+    </div>
+
+    <div class="cover-footer">Кнопка Бабло &copy; 2026</div>
+</div>
+
+<!-- ==================== GUIDE CONTENT ==================== -->
+<div class="guide-wrapper">
+
+    <!-- TABLE OF CONTENTS -->
+    <nav class="toc" id="toc">
+        <h2>Зміст</h2>
+        <ol>
+            <li><a href="#ch1">Вступ</a></li>
+            <li><a href="#ch2">Для кого цей гайд</a></li>
+            <li><a href="#ch3">Як влаштований заробіток з AI</a></li>
+            <li><a href="#ch4">Інструмент #1: ChatGPT — копірайтинг та контент</a></li>
+            <li><a href="#ch5">Інструмент #2: Midjourney — продаж зображень</a></li>
+            <li><a href="#ch6">Інструмент #3: ElevenLabs — озвучка та аудіо</a></li>
+            <li><a href="#ch7">Інструмент #4: Canva AI — дизайн на замовлення</a></li>
+            <li><a href="#ch8">Інструмент #5: Runway ML — відеомонтаж</a></li>
+            <li><a href="#ch9">Інструмент #6: Claude — аналітика та дослідження</a></li>
+            <li><a href="#ch10">Інструмент #7: Synthesia — AI-відео для бізнесу</a></li>
+            <li><a href="#ch11">Інструмент #8: Jasper — маркетингові тексти</a></li>
+            <li><a href="#ch12">Інструмент #9: Descript — подкасти та відео</a></li>
+            <li><a href="#ch13">Інструмент #10: Notion AI — продуктивність та фріланс</a></li>
+            <li><a href="#ch14">Швидкий старт: чеклист перших кроків</a></li>
+            <li><a href="#ch15">Поширені помилки новачків</a></li>
+            <li><a href="#ch16">Висновок та наступні кроки</a></li>
+        </ol>
+    </nav>
+
+    <!-- CHAPTER 1 -->
+    <h1 id="ch1">1. Вступ</h1>
+
+    <p>Штучний інтелект — це не майбутнє. Це сьогодення. Прямо зараз тисячі людей по всьому світу заробляють реальні гроші, використовуючи AI-інструменти. І мова не про програмістів чи технічних спеціалістів — мова про звичайних людей, які навчились правильно використовувати ці інструменти.</p>
+
+    <p>Цей гайд — не теорія. Це практичний план дій. Кожен інструмент, який ми розглядаємо, має конкретний сценарій заробітку з реальними цифрами. Ми не обіцяємо мільйони за день — ми показуємо, як зробити перші $100, а потім масштабувати.</p>
+
+    <p><strong>Чому саме $100?</strong> Тому що це реалістична перша ціль. Коли ви заробите перші $100 з AI, ви зрозумієте механіку. Після цього шлях до $1000 і далі стає значно простішим.</p>
+
+    <p><strong>Що вам потрібно для старту:</strong></p>
+    <ul>
+        <li>Комп'ютер або ноутбук з інтернетом</li>
+        <li>2-3 години вільного часу на день</li>
+        <li>Готовність вчитися та експериментувати</li>
+        <li>$0-$20 початкових інвестицій (більшість інструментів мають безкоштовний період)</li>
+    </ul>
+
+    <p><strong>Що ви отримаєте після проходження гайду:</strong></p>
+    <ul>
+        <li>10 перевірених способів заробітку з AI</li>
+        <li>Покрокові інструкції для кожного способу</li>
+        <li>Реальні цифри та очікування</li>
+        <li>Чеклист для швидкого старту</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 2 -->
+    <h1 id="ch2">2. Для кого цей гайд</h1>
+
+    <p>Цей гайд створений для вас, якщо ви:</p>
+
+    <p><strong>Студент або молодий спеціаліст</strong> — хочете підробляти, не прив'язуючись до офісу. AI-інструменти дозволяють працювати з будь-якої точки світу у вільний від навчання час.</p>
+
+    <p><strong>Фрілансер</strong> — вже працюєте онлайн, але хочете збільшити дохід та автоматизувати рутинні задачі. AI допомагає робити за 1 годину те, що раніше займало 5.</p>
+
+    <p><strong>Підприємець-початківець</strong> — шукаєте ідеї для бізнесу з мінімальними вкладеннями. AI знижує поріг входу в десятки індустрій.</p>
+
+    <p><strong>Мама у декреті / людина на віддаленій роботі</strong> — хочете додатковий дохід, працюючи з дому в зручний час.</p>
+
+    <p><strong>Будь-хто, хто готовий до змін</strong> — ви бачите, як AI змінює світ, і хочете бути серед тих, хто на цьому заробляє, а не серед тих, кого це замінить.</p>
+
+    <h3>Що НЕ потрібно для старту</h3>
+
+    <ul>
+        <li>НЕ потрібно вміти програмувати</li>
+        <li>НЕ потрібна технічна освіта</li>
+        <li>НЕ потрібен великий стартовий капітал</li>
+        <li>НЕ потрібен досвід роботи з AI</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 3 -->
+    <h1 id="ch3">3. Як влаштований заробіток з AI</h1>
+
+    <p>Перш ніж переходити до конкретних інструментів, давайте розберемось у базових моделях заробітку:</p>
+
+    <h2>Модель 1: Послуги на замовлення (фріланс)</h2>
+
+    <p>Ви використовуєте AI-інструменти для виконання замовлень клієнтів. Наприклад, клієнт платить $50 за статтю — ви пишете її з допомогою ChatGPT за 30 хвилин замість 4 годин.</p>
+
+    <p><strong>Середній дохід:</strong> $500-$3000/міс<br>
+    <strong>Час на старт:</strong> 1-2 тижні</p>
+
+    <h2>Модель 2: Цифрові продукти</h2>
+
+    <p>Ви створюєте продукти один раз і продаєте їх багаторазово: шаблони, курси, зображення, аудіо. AI прискорює створення в 5-10 разів.</p>
+
+    <p><strong>Середній дохід:</strong> $200-$5000/міс (пасивний)<br>
+    <strong>Час на старт:</strong> 2-4 тижні</p>
+
+    <h2>Модель 3: Контент-маркетинг</h2>
+
+    <p>Ви створюєте контент (блог, YouTube, соціальні мережі) з допомогою AI і монетизуєте через рекламу, партнерки або спонсорство.</p>
+
+    <p><strong>Середній дохід:</strong> $100-$2000/міс<br>
+    <strong>Час на старт:</strong> 1-3 місяці</p>
+
+    <h2>Модель 4: AI-автоматизація для бізнесу</h2>
+
+    <p>Ви допомагаєте малому бізнесу впроваджувати AI: чат-боти, автоматизація email, генерація контенту.</p>
+
+    <p><strong>Середній дохід:</strong> $1000-$10000/міс<br>
+    <strong>Час на старт:</strong> 2-4 тижні</p>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 4 -->
+    <h1 id="ch4">4. Інструмент #1: ChatGPT — копірайтинг та контент</h1>
+
+    <h2>Що це</h2>
+
+    <p>ChatGPT від OpenAI — найпотужніший текстовий AI-асистент. Він може писати статті, пости для соцмереж, email-розсилки, описи товарів, сценарії — будь-який текстовий контент.</p>
+
+    <h2>Сценарій заробітку: Копірайтинг на фрілансі</h2>
+
+    <h3>Скільки можна заробити</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Послуга</th>
+                    <th>Ціна за одиницю</th>
+                    <th>Час виконання</th>
+                    <th>Замовлень/тиждень</th>
+                    <th>Дохід/тиждень</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Стаття для блогу (1000 слів)</td>
+                    <td>$15-$30</td>
+                    <td>30-45 хв</td>
+                    <td>5-10</td>
+                    <td>$75-$300</td>
+                </tr>
+                <tr>
+                    <td>Пост для Instagram</td>
+                    <td>$5-$10</td>
+                    <td>10-15 хв</td>
+                    <td>10-20</td>
+                    <td>$50-$200</td>
+                </tr>
+                <tr>
+                    <td>Email-розсилка</td>
+                    <td>$10-$25</td>
+                    <td>20-30 хв</td>
+                    <td>5-10</td>
+                    <td>$50-$250</td>
+                </tr>
+                <tr>
+                    <td>Опис товару</td>
+                    <td>$3-$8</td>
+                    <td>5-10 хв</td>
+                    <td>20-50</td>
+                    <td>$60-$400</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Реалістична ціль: $100 за перший тиждень</p>
+    </div>
+
+    <h3>Покрокова інструкція</h3>
+
+    <p><strong>Крок 1: Створіть акаунт ChatGPT</strong></p>
+    <ul>
+        <li>Перейдіть на chat.openai.com</li>
+        <li>Зареєструйтесь (безкоштовна версія достатня для старту)</li>
+        <li>Опціонально: підпишіться на ChatGPT Plus ($20/міс) для доступу до GPT-4</li>
+    </ul>
+
+    <p><strong>Крок 2: Навчіться писати промпти</strong></p>
+
+    <p>Поганий промпт:</p>
+    <blockquote>"Напиши статтю про маркетинг"</blockquote>
+
+    <p>Хороший промпт:</p>
+    <blockquote>"Напиши статтю для блогу інтернет-магазину одягу. Тема: '5 трендів весняної моди 2026'. Цільова аудиторія: жінки 25-35 років. Тон: дружній, експертний. Обсяг: 1000 слів. Включи практичні поради щодо комбінування речей. SEO-ключові слова: весняна мода, тренди 2026, стильний образ."</blockquote>
+
+    <p><strong>Крок 3: Створіть портфоліо</strong></p>
+    <ul>
+        <li>Напишіть 3-5 прикладів статей у різних нішах</li>
+        <li>Оформіть їх у Google Docs або Notion</li>
+        <li>Зробіть скріншоти найкращих робіт</li>
+    </ul>
+
+    <p><strong>Крок 4: Зареєструйтесь на фріланс-платформах</strong></p>
+    <ul>
+        <li>Upwork (міжнародний ринок)</li>
+        <li>Fiverr (фіксовані ціни)</li>
+        <li>Kabanchik.ua або Freelancehunt (український ринок)</li>
+    </ul>
+
+    <p><strong>Крок 5: Почніть приймати замовлення</strong></p>
+    <ul>
+        <li>Подавайтесь на 5-10 вакансій щодня</li>
+        <li>Починайте з нижчих цін для перших відгуків</li>
+        <li>Поступово підвищуйте ставку</li>
+    </ul>
+
+    <h3>Лайфхаки від практиків</h3>
+
+    <ol>
+        <li><strong>Спеціалізуйтесь</strong> — ніша "копірайтер для ресторанів" краще ніж просто "копірайтер"</li>
+        <li><strong>Завжди редагуйте</strong> — AI дає чернетку, ваша задача додати "людськість"</li>
+        <li><strong>Використовуйте шаблони промптів</strong> — створіть бібліотеку промптів для різних типів контенту</li>
+        <li><strong>Враховуйте SEO</strong> — клієнти платять більше за тексти, оптимізовані під пошукові системи</li>
+    </ol>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 5 -->
+    <h1 id="ch5">5. Інструмент #2: Midjourney — продаж зображень</h1>
+
+    <h2>Що це</h2>
+
+    <p>Midjourney — AI-генератор зображень, який створює фотореалістичні та художні картинки за текстовим описом. Працює через Discord.</p>
+
+    <h2>Сценарій заробітку: Продаж стокових зображень та принтів</h2>
+
+    <h3>Скільки можна заробити</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Канал продажу</th>
+                    <th>Дохід за одиницю</th>
+                    <th>Потенціал/міс</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Etsy (принти, постери)</td>
+                    <td>$5-$25 за продаж</td>
+                    <td>$200-$2000</td>
+                </tr>
+                <tr>
+                    <td>Adobe Stock</td>
+                    <td>$0.33-$3 за завантаження</td>
+                    <td>$50-$500</td>
+                </tr>
+                <tr>
+                    <td>Shutterstock</td>
+                    <td>$0.25-$2 за завантаження</td>
+                    <td>$30-$300</td>
+                </tr>
+                <tr>
+                    <td>Прямі клієнти (лого, ілюстрації)</td>
+                    <td>$20-$100 за замовлення</td>
+                    <td>$400-$2000</td>
+                </tr>
+                <tr>
+                    <td>Print-on-demand (Redbubble, Merch)</td>
+                    <td>$2-$8 за продаж</td>
+                    <td>$100-$1000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Реалістична ціль: $100 за перші 2-3 тижні</p>
+    </div>
+
+    <h3>Покрокова інструкція</h3>
+
+    <p><strong>Крок 1: Підпишіться на Midjourney</strong></p>
+    <ul>
+        <li>Базовий план: $10/міс (200 зображень)</li>
+        <li>Стандартний план: $30/міс (необмежено у relaxed mode)</li>
+    </ul>
+
+    <p><strong>Крок 2: Вивчіть промпт-інженерію для зображень</strong></p>
+
+    <p>Базовий промпт:</p>
+    <blockquote>/imagine cozy coffee shop interior, morning light, watercolor style, warm colors --ar 3:4 --v 6</blockquote>
+
+    <p>Просунутий промпт:</p>
+    <blockquote>/imagine minimalist logo design for organic food brand, green and earth tones, clean lines, professional, vector style, white background --ar 1:1 --v 6 --style raw</blockquote>
+
+    <p><strong>Крок 3: Оберіть нішу та канал продажу</strong></p>
+
+    <p>Найприбутковіші ніші:</p>
+    <ul>
+        <li>Мінімалістичні постери та принти для інтер'єру</li>
+        <li>Ілюстрації для дитячих книг</li>
+        <li>Шаблони для соціальних мереж</li>
+        <li>Логотипи та брендинг</li>
+        <li>Стокові фотографії для бізнесу</li>
+    </ul>
+
+    <p><strong>Крок 4: Створіть та завантажте перші 20-30 зображень</strong></p>
+    <ul>
+        <li>Генеруйте 5-10 варіантів кожного зображення</li>
+        <li>Обирайте найкращі</li>
+        <li>Дороблюйте у Canva або Photoshop (обрізка, текст, рамки)</li>
+        <li>Завантажуйте на обрану платформу з правильними тегами та описами</li>
+    </ul>
+
+    <p><strong>Крок 5: Масштабуйте</strong></p>
+    <ul>
+        <li>Аналізуйте, які зображення продаються найкраще</li>
+        <li>Створюйте більше контенту в прибуткових нішах</li>
+        <li>Розширюйте на інші платформи</li>
+    </ul>
+
+    <h3>Важливо знати</h3>
+    <ul>
+        <li>Перевірте ліцензійні умови Midjourney для комерційного використання</li>
+        <li>На платних планах комерційне використання дозволено</li>
+        <li>Додавайте власну обробку — це підвищує цінність і унікальність</li>
+        <li>Стокові платформи мають різні правила щодо AI-контенту — перевіряйте</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 6 -->
+    <h1 id="ch6">6. Інструмент #3: ElevenLabs — озвучка та аудіо</h1>
+
+    <h2>Що це</h2>
+
+    <p>ElevenLabs — AI-платформа для генерації реалістичного голосу. Може озвучувати тексти різними голосами на 30+ мовах, включаючи українську.</p>
+
+    <h2>Сценарій заробітку: Озвучка для YouTube та бізнесу</h2>
+
+    <h3>Скільки можна заробити</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Послуга</th>
+                    <th>Ціна</th>
+                    <th>Час виконання</th>
+                    <th>Потенціал/міс</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Озвучка YouTube-відео (5-10 хв)</td>
+                    <td>$10-$30</td>
+                    <td>15-30 хв</td>
+                    <td>$200-$600</td>
+                </tr>
+                <tr>
+                    <td>Аудіокниги (1 година)</td>
+                    <td>$50-$150</td>
+                    <td>2-3 год</td>
+                    <td>$200-$600</td>
+                </tr>
+                <tr>
+                    <td>IVR / автовідповідач</td>
+                    <td>$20-$50</td>
+                    <td>15 хв</td>
+                    <td>$100-$250</td>
+                </tr>
+                <tr>
+                    <td>Рекламні ролики</td>
+                    <td>$25-$75</td>
+                    <td>30 хв</td>
+                    <td>$250-$750</td>
+                </tr>
+                <tr>
+                    <td>Озвучка презентацій</td>
+                    <td>$15-$40</td>
+                    <td>20 хв</td>
+                    <td>$150-$400</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Реалістична ціль: $100 за перші 1-2 тижні</p>
+    </div>
+
+    <h3>Покрокова інструкція</h3>
+
+    <p><strong>Крок 1: Створіть акаунт ElevenLabs</strong></p>
+    <ul>
+        <li>Безкоштовний план: 10,000 символів/міс</li>
+        <li>Starter: $5/міс — 30,000 символів</li>
+        <li>Creator: $22/міс — 100,000 символів (рекомендовано для заробітку)</li>
+    </ul>
+
+    <p><strong>Крок 2: Оберіть або створіть голос</strong></p>
+    <ul>
+        <li>Бібліотека має сотні готових голосів</li>
+        <li>Можна клонувати власний голос (з дозволу)</li>
+        <li>Для українського ринку обирайте голоси з підтримкою української мови</li>
+    </ul>
+
+    <p><strong>Крок 3: Підготуйте демо-ролик</strong></p>
+    <ul>
+        <li>Озвучте 3-5 коротких текстів різного характеру:
+            <ul>
+                <li>Рекламний ролик (енергійний)</li>
+                <li>Навчальне відео (спокійний, пояснюючий)</li>
+                <li>Аудіокнига (виразний, наративний)</li>
+            </ul>
+        </li>
+        <li>Збережіть як MP3, оформіть портфоліо</li>
+    </ul>
+
+    <p><strong>Крок 4: Знайдіть клієнтів</strong></p>
+    <ul>
+        <li>YouTube-канали, які потребують озвучки</li>
+        <li>Онлайн-школи та курси</li>
+        <li>Рекламні агенції</li>
+        <li>Подкастери, яким потрібна інтро/аутро озвучка</li>
+    </ul>
+
+    <p><strong>Крок 5: Виконуйте замовлення та масштабуйте</strong></p>
+    <ul>
+        <li>Завжди робіть фінальне редагування в Audacity (безкоштовне ПЗ)</li>
+        <li>Додавайте музику та звукові ефекти для преміум-якості</li>
+        <li>Поступово підвищуйте ціни при зростанні портфоліо</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 7 -->
+    <h1 id="ch7">7. Інструмент #4: Canva AI — дизайн на замовлення</h1>
+
+    <h2>Що це</h2>
+
+    <p>Canva — онлайн-платформа для дизайну з потужними AI-функціями: Magic Design, Magic Write, Background Remover, Text-to-Image та інші.</p>
+
+    <h2>Сценарій заробітку: Дизайн для малого бізнесу</h2>
+
+    <h3>Скільки можна заробити</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Послуга</th>
+                    <th>Ціна</th>
+                    <th>Час виконання</th>
+                    <th>Потенціал/міс</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Пакет постів для Instagram (10 шт)</td>
+                    <td>$30-$80</td>
+                    <td>1-2 год</td>
+                    <td>$300-$800</td>
+                </tr>
+                <tr>
+                    <td>Дизайн меню для ресторану</td>
+                    <td>$25-$50</td>
+                    <td>1 год</td>
+                    <td>$100-$200</td>
+                </tr>
+                <tr>
+                    <td>Презентація (10-15 слайдів)</td>
+                    <td>$20-$50</td>
+                    <td>1-2 год</td>
+                    <td>$200-$500</td>
+                </tr>
+                <tr>
+                    <td>Банери для сайту/реклами</td>
+                    <td>$10-$25</td>
+                    <td>20-30 хв</td>
+                    <td>$200-$500</td>
+                </tr>
+                <tr>
+                    <td>Брендбук (лого + стиль)</td>
+                    <td>$50-$150</td>
+                    <td>3-5 год</td>
+                    <td>$200-$600</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Реалістична ціль: $100 за перший тиждень</p>
+    </div>
+
+    <h3>Покрокова інструкція</h3>
+
+    <p><strong>Крок 1: Отримайте Canva Pro</strong></p>
+    <ul>
+        <li>Безкоштовна версія обмежена</li>
+        <li>Canva Pro: $13/міс — всі AI-функції, бібліотека шаблонів, Brand Kit</li>
+        <li>Є 30-денний безкоштовний пробний період</li>
+    </ul>
+
+    <p><strong>Крок 2: Опануйте AI-функції</strong></p>
+    <ul>
+        <li><strong>Magic Design</strong> — завантажте фото або опишіть ідею, AI створить дизайн</li>
+        <li><strong>Magic Write</strong> — генерує текст прямо у дизайні</li>
+        <li><strong>Background Remover</strong> — видаляє фон одним кліком</li>
+        <li><strong>Magic Eraser</strong> — видаляє об'єкти з зображень</li>
+        <li><strong>Text-to-Image</strong> — генерує зображення за описом</li>
+    </ul>
+
+    <p><strong>Крок 3: Створіть портфоліо з 5-10 проєктів</strong></p>
+    <ul>
+        <li>Зробіть дизайни для вигаданих брендів</li>
+        <li>Покажіть різноманітність: пости, банери, презентації, меню</li>
+        <li>Оформіть як PDF або сторінку на Behance</li>
+    </ul>
+
+    <p><strong>Крок 4: Знайдіть клієнтів</strong></p>
+    <ul>
+        <li>Локальний малий бізнес (кафе, магазини, салони)</li>
+        <li>Фріланс-платформи</li>
+        <li>Групи підприємців у Telegram/Facebook</li>
+        <li>Холодні пропозиції: знайдіть бізнес з поганим дизайном і запропонуйте покращення</li>
+    </ul>
+
+    <p><strong>Крок 5: Працюйте ефективно</strong></p>
+    <ul>
+        <li>Створіть шаблони для повторюваних замовлень</li>
+        <li>Використовуйте Brand Kit для збереження стилів клієнтів</li>
+        <li>Пропонуйте місячні пакети (наприклад, 20 постів/міс за $100-$200)</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 8 -->
+    <h1 id="ch8">8. Інструмент #5: Runway ML — відеомонтаж</h1>
+
+    <h2>Що це</h2>
+
+    <p>Runway ML — AI-платформа для відеомонтажу та генерації відео. Може створювати відео з тексту, видаляти об'єкти з відео, робити заміну фону та багато іншого.</p>
+
+    <h2>Сценарій заробітку: Відеомонтаж та створення рілсів</h2>
+
+    <h3>Скільки можна заробити</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Послуга</th>
+                    <th>Ціна</th>
+                    <th>Час виконання</th>
+                    <th>Потенціал/міс</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Reels/TikTok для бізнесу (1 шт)</td>
+                    <td>$10-$30</td>
+                    <td>20-40 хв</td>
+                    <td>$200-$600</td>
+                </tr>
+                <tr>
+                    <td>Рекламний відеоролик (30 сек)</td>
+                    <td>$30-$80</td>
+                    <td>1-2 год</td>
+                    <td>$300-$800</td>
+                </tr>
+                <tr>
+                    <td>Видалення фону з відео</td>
+                    <td>$5-$15</td>
+                    <td>10 хв</td>
+                    <td>$100-$300</td>
+                </tr>
+                <tr>
+                    <td>Пакет рілсів (5 шт/тиждень)</td>
+                    <td>$50-$150</td>
+                    <td>3-5 год</td>
+                    <td>$200-$600</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Реалістична ціль: $100 за перші 2 тижні</p>
+    </div>
+
+    <h3>Покрокова інструкція</h3>
+
+    <p><strong>Крок 1: Зареєструйтесь на Runway</strong></p>
+    <ul>
+        <li>Безкоштовний план: обмежена кількість генерацій</li>
+        <li>Standard: $12/міс — 625 кредитів</li>
+        <li>Pro: $28/міс — необмежені генерації (рекомендовано)</li>
+    </ul>
+
+    <p><strong>Крок 2: Освойте ключові функції</strong></p>
+    <ul>
+        <li><strong>Gen-3 Alpha</strong> — генерація відео з тексту або зображення</li>
+        <li><strong>Remove Background</strong> — видалення фону у відео</li>
+        <li><strong>Inpainting</strong> — видалення або заміна об'єктів</li>
+        <li><strong>Super Slow Motion</strong> — AI-сповільнення</li>
+        <li><strong>Color Grade</strong> — автоматична кольорокорекція</li>
+    </ul>
+
+    <p><strong>Крок 3: Створіть демо-портфоліо</strong></p>
+    <ul>
+        <li>Зробіть 3-5 коротких рілсів різних стилів</li>
+        <li>Покажіть before/after ефекти</li>
+        <li>Завантажте на YouTube або Vimeo</li>
+    </ul>
+
+    <p><strong>Крок 4: Таргетуйте клієнтів</strong></p>
+    <ul>
+        <li>Ресторани, кафе (щоденний контент)</li>
+        <li>Інтернет-магазини (відео-огляди товарів)</li>
+        <li>Блогери (пакетний монтаж)</li>
+        <li>Рекламні агенції (аутсорс монтажу)</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 9 -->
+    <h1 id="ch9">9. Інструмент #6: Claude — аналітика та дослідження</h1>
+
+    <h2>Що це</h2>
+
+    <p>Claude від Anthropic — AI-асистент, який чудово справляється з аналітикою, дослідженнями, структуруванням інформації та написанням складних текстів.</p>
+
+    <h2>Сценарій заробітку: Аналітика та дослідження на замовлення</h2>
+
+    <h3>Скільки можна заробити</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Послуга</th>
+                    <th>Ціна</th>
+                    <th>Час виконання</th>
+                    <th>Потенціал/міс</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Ринковий аналіз (звіт)</td>
+                    <td>$30-$80</td>
+                    <td>2-3 год</td>
+                    <td>$300-$800</td>
+                </tr>
+                <tr>
+                    <td>Бізнес-план</td>
+                    <td>$50-$150</td>
+                    <td>3-5 год</td>
+                    <td>$200-$600</td>
+                </tr>
+                <tr>
+                    <td>Конкурентний аналіз</td>
+                    <td>$25-$60</td>
+                    <td>1-2 год</td>
+                    <td>$250-$600</td>
+                </tr>
+                <tr>
+                    <td>Резюме та супровідні листи</td>
+                    <td>$10-$25</td>
+                    <td>20-30 хв</td>
+                    <td>$200-$500</td>
+                </tr>
+                <tr>
+                    <td>Юридичні/технічні документи</td>
+                    <td>$30-$100</td>
+                    <td>2-4 год</td>
+                    <td>$300-$1000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Реалістична ціль: $100 за перший тиждень</p>
+    </div>
+
+    <h3>Покрокова інструкція</h3>
+
+    <p><strong>Крок 1: Отримайте доступ до Claude</strong></p>
+    <ul>
+        <li>Безкоштовний доступ: claude.ai</li>
+        <li>Pro підписка: $20/міс — більше повідомлень та пріоритет</li>
+    </ul>
+
+    <p><strong>Крок 2: Навчіться давати структуровані задачі</strong></p>
+
+    <p>Приклад промпту для ринкового аналізу:</p>
+    <blockquote>"Проведи аналіз ринку доставки їжі в Україні. Включи: розмір ринку, основні гравці та їх частки, тренди на 2026 рік, SWOT-аналіз для нового сервісу доставки здорового харчування. Формат: структурований звіт з таблицями та графіками."</blockquote>
+
+    <p><strong>Крок 3: Визначте вашу спеціалізацію</strong></p>
+    <ul>
+        <li>Маркетингова аналітика</li>
+        <li>Фінансові дослідження</li>
+        <li>HR та рекрутинг</li>
+        <li>Юридичні документи</li>
+        <li>Технічне писання</li>
+    </ul>
+
+    <p><strong>Крок 4: Запропонуйте послуги</strong></p>
+    <ul>
+        <li>Стартапам (бізнес-плани, pitch-деки)</li>
+        <li>Маркетологам (аналіз конкурентів, ринкові звіти)</li>
+        <li>Студентам (допомога з дослідженнями — етично!)</li>
+        <li>Бізнесу (автоматизація документообігу)</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 10 -->
+    <h1 id="ch10">10. Інструмент #7: Synthesia — AI-відео для бізнесу</h1>
+
+    <h2>Що це</h2>
+
+    <p>Synthesia — платформа для створення відео з AI-аватарами. Ви пишете текст — AI створює відео з реалістичною "людиною", яка його озвучує. Підтримує 130+ мов.</p>
+
+    <h2>Сценарій заробітку: Корпоративні відео та навчальний контент</h2>
+
+    <h3>Скільки можна заробити</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Послуга</th>
+                    <th>Ціна</th>
+                    <th>Час виконання</th>
+                    <th>Потенціал/міс</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Навчальне відео (5 хв)</td>
+                    <td>$50-$150</td>
+                    <td>1-2 год</td>
+                    <td>$200-$600</td>
+                </tr>
+                <tr>
+                    <td>Відео-привітання для бізнесу</td>
+                    <td>$20-$50</td>
+                    <td>30 хв</td>
+                    <td>$200-$500</td>
+                </tr>
+                <tr>
+                    <td>Серія навчальних відео (5 шт)</td>
+                    <td>$200-$500</td>
+                    <td>5-8 год</td>
+                    <td>$400-$1000</td>
+                </tr>
+                <tr>
+                    <td>Відео для лендінгу</td>
+                    <td>$50-$100</td>
+                    <td>1-2 год</td>
+                    <td>$200-$400</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Реалістична ціль: $100 за перші 2 тижні</p>
+    </div>
+
+    <h3>Покрокова інструкція</h3>
+
+    <p><strong>Крок 1: Отримайте доступ до Synthesia</strong></p>
+    <ul>
+        <li>Starter: $22/міс — 10 хв відео</li>
+        <li>Creator: $67/міс — 30 хв відео (рекомендовано)</li>
+    </ul>
+
+    <p><strong>Крок 2: Вивчіть платформу</strong></p>
+    <ul>
+        <li>Оберіть аватара з бібліотеки або створіть свого</li>
+        <li>Напишіть сценарій (використовуйте ChatGPT для написання)</li>
+        <li>Додайте слайди, зображення, тексти</li>
+        <li>Генеруйте відео</li>
+    </ul>
+
+    <p><strong>Крок 3: Визначте цільових клієнтів</strong></p>
+    <ul>
+        <li>Компанії, що потребують навчальних відео для співробітників</li>
+        <li>Онлайн-школи та курси</li>
+        <li>SaaS-компанії (відео-тури по продукту)</li>
+        <li>Рекрутингові агенції (відео-вакансії)</li>
+    </ul>
+
+    <p><strong>Крок 4: Створіть пакетні пропозиції</strong></p>
+    <ul>
+        <li>"Стартовий пакет": 3 відео по 3-5 хв = $200-$400</li>
+        <li>"Курс": 10 навчальних відео = $500-$1000</li>
+        <li>"Щомісячний контент": 4 відео/міс = $200-$400/міс</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 11 -->
+    <h1 id="ch11">11. Інструмент #8: Jasper — маркетингові тексти</h1>
+
+    <h2>Що це</h2>
+
+    <p>Jasper — AI-платформа, спеціалізована на маркетингових текстах. Має шаблони для будь-якого типу маркетингового контенту: реклами, email, лендінги, соцмережі.</p>
+
+    <h2>Сценарій заробітку: Маркетинговий копірайтинг</h2>
+
+    <h3>Скільки можна заробити</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Послуга</th>
+                    <th>Ціна</th>
+                    <th>Час виконання</th>
+                    <th>Потенціал/міс</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Пакет Meta Ads (5 варіантів)</td>
+                    <td>$25-$50</td>
+                    <td>30-45 хв</td>
+                    <td>$250-$500</td>
+                </tr>
+                <tr>
+                    <td>Email-серія (5 листів)</td>
+                    <td>$30-$80</td>
+                    <td>1-2 год</td>
+                    <td>$300-$800</td>
+                </tr>
+                <tr>
+                    <td>Текст лендінгу</td>
+                    <td>$40-$100</td>
+                    <td>1-2 год</td>
+                    <td>$200-$500</td>
+                </tr>
+                <tr>
+                    <td>Контент-план + тексти (місяць)</td>
+                    <td>$100-$300</td>
+                    <td>4-6 год</td>
+                    <td>$400-$1200</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Реалістична ціль: $100 за перший тиждень</p>
+    </div>
+
+    <h3>Покрокова інструкція</h3>
+
+    <p><strong>Крок 1: Підпишіться на Jasper</strong></p>
+    <ul>
+        <li>Creator: $39/міс</li>
+        <li>Pro: $59/міс (рекомендовано — включає SEO та аналітику)</li>
+        <li>7-денний безкоштовний пробний період</li>
+    </ul>
+
+    <p><strong>Крок 2: Освойте шаблони</strong></p>
+    <ul>
+        <li>AIDA Framework (Attention, Interest, Desire, Action)</li>
+        <li>PAS Framework (Problem, Agitate, Solution)</li>
+        <li>Facebook/Google Ad Copy</li>
+        <li>Email Subject Lines</li>
+        <li>Product Descriptions</li>
+        <li>Blog Post Intro/Outline</li>
+    </ul>
+
+    <p><strong>Крок 3: Створіть портфоліо</strong></p>
+    <ul>
+        <li>Напишіть маркетингові матеріали для 3-5 вигаданих брендів</li>
+        <li>Покажіть різні формати: реклама, email, лендінг</li>
+        <li>Додайте A/B варіанти для кожного тексту</li>
+    </ul>
+
+    <p><strong>Крок 4: Пропонуйте послуги</strong></p>
+    <ul>
+        <li>E-commerce бізнесам (описи товарів, реклами)</li>
+        <li>Стартапам (тексти для лендінгів)</li>
+        <li>Маркетинговим агенціям (аутсорс копірайтингу)</li>
+        <li>Інфобізнесу (email-воронки, реклама курсів)</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 12 -->
+    <h1 id="ch12">12. Інструмент #9: Descript — подкасти та відео</h1>
+
+    <h2>Що це</h2>
+
+    <p>Descript — AI-платформа для редагування аудіо та відео через текст. Ви редагуєте транскрипцію — і аудіо/відео змінюється автоматично. Також має функції видалення "е-е-е", тиші, та поліпшення якості звуку.</p>
+
+    <h2>Сценарій заробітку: Подкаст-продакшн</h2>
+
+    <h3>Скільки можна заробити</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Послуга</th>
+                    <th>Ціна</th>
+                    <th>Час виконання</th>
+                    <th>Потенціал/міс</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Редагування подкасту (1 год)</td>
+                    <td>$20-$50</td>
+                    <td>30-60 хв</td>
+                    <td>$400-$1000</td>
+                </tr>
+                <tr>
+                    <td>Створення show notes + транскрипція</td>
+                    <td>$10-$25</td>
+                    <td>15-20 хв</td>
+                    <td>$200-$500</td>
+                </tr>
+                <tr>
+                    <td>Відео-подкаст монтаж</td>
+                    <td>$30-$60</td>
+                    <td>1-2 год</td>
+                    <td>$300-$600</td>
+                </tr>
+                <tr>
+                    <td>Повний подкаст-пакет (edit + notes + clips)</td>
+                    <td>$50-$100</td>
+                    <td>1.5-2 год</td>
+                    <td>$500-$1000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Реалістична ціль: $100 за перші 1-2 тижні</p>
+    </div>
+
+    <h3>Покрокова інструкція</h3>
+
+    <p><strong>Крок 1: Отримайте Descript</strong></p>
+    <ul>
+        <li>Безкоштовний план: 1 год транскрипції</li>
+        <li>Hobbyist: $24/міс — 10 год транскрипції</li>
+        <li>Pro: $33/міс — необмежена транскрипція</li>
+    </ul>
+
+    <p><strong>Крок 2: Освойте базовий воркфлоу</strong></p>
+    <ol>
+        <li>Завантажте аудіо — автоматична транскрипція</li>
+        <li>Видаліть "filler words" одним кліком</li>
+        <li>Видаліть паузи та тишу</li>
+        <li>Покращте якість звуку (Studio Sound)</li>
+        <li>Додайте інтро/аутро</li>
+        <li>Експортуйте у потрібному форматі</li>
+    </ol>
+
+    <p><strong>Крок 3: Знайдіть подкастерів</strong></p>
+    <ul>
+        <li>Пошук на Apple Podcasts / Spotify — знайдіть подкасти у вашій ніші</li>
+        <li>Напишіть власникам: "Я можу зекономити вам 3-5 годин на тиждень на редагуванні"</li>
+        <li>Запропонуйте безкоштовне пробне редагування 1 епізоду</li>
+    </ul>
+
+    <p><strong>Крок 4: Масштабуйте через пакети</strong></p>
+    <ul>
+        <li>"1 епізод/тиждень" — $80-$150/міс</li>
+        <li>"2 епізоди/тиждень" — $150-$280/міс</li>
+        <li>"Повний продакшн" — $300-$500/міс</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 13 -->
+    <h1 id="ch13">13. Інструмент #10: Notion AI — продуктивність та фріланс</h1>
+
+    <h2>Що це</h2>
+
+    <p>Notion AI — вбудований AI-асистент у Notion, який допомагає організовувати інформацію, писати тексти, створювати бази даних, аналізувати дані та автоматизувати робочі процеси.</p>
+
+    <h2>Сценарій заробітку: Налаштування систем продуктивності для бізнесу</h2>
+
+    <h3>Скільки можна заробити</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Послуга</th>
+                    <th>Ціна</th>
+                    <th>Час виконання</th>
+                    <th>Потенціал/міс</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Налаштування Notion для команди</td>
+                    <td>$50-$200</td>
+                    <td>3-5 год</td>
+                    <td>$200-$800</td>
+                </tr>
+                <tr>
+                    <td>CRM-система в Notion</td>
+                    <td>$100-$300</td>
+                    <td>5-8 год</td>
+                    <td>$300-$900</td>
+                </tr>
+                <tr>
+                    <td>Шаблони Notion (пасивний дохід)</td>
+                    <td>$5-$30 за шаблон</td>
+                    <td>одноразово</td>
+                    <td>$100-$1000</td>
+                </tr>
+                <tr>
+                    <td>Notion-консалтинг (погодинно)</td>
+                    <td>$20-$50/год</td>
+                    <td>1-2 год</td>
+                    <td>$200-$500</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Реалістична ціль: $100 за перші 2 тижні</p>
+    </div>
+
+    <h3>Покрокова інструкція</h3>
+
+    <p><strong>Крок 1: Станьте експертом Notion</strong></p>
+    <ul>
+        <li>Безкоштовний план достатній для навчання</li>
+        <li>Notion AI: +$10/міс за учасника</li>
+        <li>Вивчіть формули, бази даних, зв'язки між таблицями</li>
+    </ul>
+
+    <p><strong>Крок 2: Створіть та продавайте шаблони</strong></p>
+
+    <p>Найпопулярніші шаблони:</p>
+    <ul>
+        <li>Фінансовий трекер</li>
+        <li>CRM для фрілансера</li>
+        <li>Контент-планер</li>
+        <li>Трекер звичок</li>
+        <li>Система GTD (Getting Things Done)</li>
+        <li>Планер для студентів</li>
+    </ul>
+
+    <p>Платформи для продажу:</p>
+    <ul>
+        <li>Gumroad</li>
+        <li>Notion Marketplace</li>
+        <li>Etsy</li>
+    </ul>
+
+    <p><strong>Крок 3: Пропонуйте послуги налаштування</strong></p>
+    <ul>
+        <li>Малий бізнес, який хоче систематизувати процеси</li>
+        <li>Стартапи, яким потрібна документація та бази знань</li>
+        <li>Фрілансери, які хочуть автоматизувати облік</li>
+    </ul>
+
+    <p><strong>Крок 4: Автоматизуйте з AI</strong></p>
+    <ul>
+        <li>Використовуйте Notion AI для автозаповнення баз даних</li>
+        <li>Створюйте AI-асистентів для різних задач</li>
+        <li>Автоматизуйте звіти та аналітику</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 14 -->
+    <h1 id="ch14">14. Швидкий старт: чеклист перших кроків</h1>
+
+    <h2>Тиждень 1: Підготовка (2-3 години)</h2>
+
+    <ul class="checklist">
+        <li>Визначте, який інструмент вам найцікавіший</li>
+        <li>Зареєструйтесь і отримайте безкоштовний доступ</li>
+        <li>Пройдіть базовий туторіал (YouTube, документація)</li>
+        <li>Створіть 2-3 тестових проєкти для портфоліо</li>
+        <li>Зареєструйтесь на 1-2 фріланс-платформах</li>
+    </ul>
+
+    <h2>Тиждень 2: Перші клієнти (3-4 години/день)</h2>
+
+    <ul class="checklist">
+        <li>Оформіть профіль на фріланс-платформі</li>
+        <li>Завантажте портфоліо</li>
+        <li>Подайтесь на 10+ вакансій/замовлень</li>
+        <li>Запропонуйте знижку або безкоштовний тест для перших 2-3 клієнтів</li>
+        <li>Отримайте перші відгуки</li>
+    </ul>
+
+    <h2>Тиждень 3: Масштабування (4-5 годин/день)</h2>
+
+    <ul class="checklist">
+        <li>Підвищіть ціни на 20-30%</li>
+        <li>Додайте другий інструмент або послугу</li>
+        <li>Запропонуйте пакетні послуги існуючим клієнтам</li>
+        <li>Попросіть рекомендації у задоволених клієнтів</li>
+        <li>Створіть систему для відстеження замовлень та доходу</li>
+    </ul>
+
+    <h2>Тиждень 4: Стабілізація ($100+ досягнуто)</h2>
+
+    <ul class="checklist">
+        <li>Визначте найприбутковішу нішу/послугу</li>
+        <li>Автоматизуйте рутинні процеси</li>
+        <li>Підвищіть ціни до ринкових</li>
+        <li>Поставте нову ціль: $500/міс</li>
+        <li>Почніть будувати постійну клієнтську базу</li>
+    </ul>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 15 -->
+    <h1 id="ch15">15. Поширені помилки новачків</h1>
+
+    <h2>Помилка 1: "Я буду продавати AI-контент як є"</h2>
+
+    <p><strong>Проблема:</strong> Клієнти відразу бачать нередагований AI-текст. Він шаблонний, без особистості та часто містить помилки.</p>
+
+    <p><strong>Рішення:</strong> ЗАВЖДИ редагуйте та додавайте свою експертизу. AI — це ваш інструмент, а не заміна. Ваша цінність — в кураторстві, редагуванні та адаптації під конкретного клієнта.</p>
+
+    <h2>Помилка 2: "Потрібно опанувати все і одразу"</h2>
+
+    <p><strong>Проблема:</strong> Ви підписуєтесь на 5 інструментів, витрачаєте весь бюджет на підписки і не досягаєте результату жодним.</p>
+
+    <p><strong>Рішення:</strong> Почніть з ОДНОГО інструменту. Доведіть до результату ($100). Потім додавайте наступний.</p>
+
+    <h2>Помилка 3: "AI все зробить за мене"</h2>
+
+    <p><strong>Проблема:</strong> Ви думаєте, що достатньо натиснути кнопку і гроші полетять. Але AI потребує правильних промптів, редагування та розуміння потреб клієнта.</p>
+
+    <p><strong>Рішення:</strong> Вкладіть час у навчання промпт-інженерії. Це ваша головна навичка. Різниця між промптом новачка і професіонала — це різниця між $5 і $50 за задачу.</p>
+
+    <h2>Помилка 4: "Занадто дешево продаю"</h2>
+
+    <p><strong>Проблема:</strong> Ви ставите ціну $2 за пост, працюєте 12 годин на день і вигоряєте.</p>
+
+    <p><strong>Рішення:</strong> Починайте з нижчих цін для перших відгуків (2-3 замовлення), потім підвищуйте до ринкових. Ваша ціна повинна відображати результат для клієнта, а не час, який ви витратили.</p>
+
+    <h2>Помилка 5: "Чекаю на ідеальний момент"</h2>
+
+    <p><strong>Проблема:</strong> "Ще трохи повчусь", "ще трохи підготуюсь", "почну з понеділка"...</p>
+
+    <p><strong>Рішення:</strong> Починайте СЬОГОДНІ. Навіть якщо ви зробите перший крок — зареєструватись на платформі — це вже прогрес. Ідеального моменту не буде.</p>
+
+    <div class="section-footer">Кнопка Бабло &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 16 -->
+    <h1 id="ch16">16. Висновок та наступні кроки</h1>
+
+    <h2>Що ми розглянули</h2>
+
+    <p>Ви тримаєте в руках 10 перевірених способів заробітку з AI-інструментами. Кожен з них може принести вам перші $100, а потім значно більше.</p>
+
+    <h2>Ваш план дій на сьогодні</h2>
+
+    <ol class="action-list">
+        <li><strong>Оберіть ОДИН інструмент</strong> — той, який найбільше резонує з вашими навичками</li>
+        <li><strong>Зареєструйтесь</strong> — прямо зараз, поки мотивація свіжа</li>
+        <li><strong>Створіть перший проєкт</strong> — навіть якщо він не ідеальний</li>
+        <li><strong>Зареєструйтесь на фріланс-платформі</strong> — оформіть профіль</li>
+        <li><strong>Подайтесь на перше замовлення</strong> — сьогодні!</li>
+    </ol>
+
+    <h2>Реалістичні очікування</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Період</th>
+                    <th>Очікуваний дохід</th>
+                    <th>Рівень зусиль</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Тиждень 1</td>
+                    <td>$0-$30</td>
+                    <td>Навчання + перші проби</td>
+                </tr>
+                <tr>
+                    <td>Тиждень 2</td>
+                    <td>$20-$80</td>
+                    <td>Перші клієнти</td>
+                </tr>
+                <tr>
+                    <td>Тиждень 3</td>
+                    <td>$50-$150</td>
+                    <td>Стабільні замовлення</td>
+                </tr>
+                <tr>
+                    <td>Місяць 2</td>
+                    <td>$200-$500</td>
+                    <td>Зростання цін і бази</td>
+                </tr>
+                <tr>
+                    <td>Місяць 3+</td>
+                    <td>$500-$2000+</td>
+                    <td>Масштабування</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Останнє слово</h2>
+
+    <p>AI-інструменти — це не чарівна паличка. Це потужний інструмент у руках мотивованої людини. Різниця між тим, хто заробляє $0 і тим, хто заробляє $1000+ на місяць — це дія.</p>
+
+    <p>Ви вже зробили перший крок — прочитали цей гайд. Тепер зробіть другий — почніть діяти.</p>
+
+    <div class="final-section">
+        <p>Ваші перші $100 чекають на вас. Починайте зараз.</p>
+    </div>
+
+    <hr>
+
+    <p style="text-align:center; color: rgba(255,255,255,0.4); font-style:italic;">Дякуємо, що обрали гайд "Як заробити перші $100 з AI-інструментами"!<br>
+    Маєте питання? Пишіть нам — ми завжди раді допомогти.</p>
+
+    <!-- FINAL FOOTER -->
+    <div class="page-footer">
+        &copy; 2026 Кнопка Бабло. Всі права захищено.
+    </div>
+
+</div>
+
+</body>
+</html>

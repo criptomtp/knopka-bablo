@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Make Your First $100 with AI Tools | Knopka Bablo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* ===================== COVER PAGE ===================== */
+        .cover-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(160deg, #0a0a0f 0%, #0d0d1a 30%, #1a1a2e 60%, #16213e 100%);
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+        }
+
+        .cover-page .dot-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, rgba(85, 239, 196, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .cover-page .glow {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(80px);
+        }
+
+        .cover-page .glow-1 {
+            width: 300px;
+            height: 300px;
+            top: -50px;
+            right: 10%;
+            background: rgba(85, 239, 196, 0.06);
+        }
+
+        .cover-page .glow-2 {
+            width: 250px;
+            height: 250px;
+            bottom: 10%;
+            left: 5%;
+            background: rgba(108, 92, 231, 0.06);
+        }
+
+        .cover-page .circle-deco {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(85, 239, 196, 0.08);
+            pointer-events: none;
+        }
+
+        .cover-page .circle-deco-1 {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -80px;
+        }
+
+        .cover-page .circle-deco-2 {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            left: -150px;
+            border-color: rgba(108, 92, 231, 0.06);
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            padding: 40px;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border: 1px solid rgba(85, 239, 196, 0.3);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #55efc4;
+            margin-bottom: 50px;
+            background: rgba(85, 239, 196, 0.05);
+        }
+
+        .cover-dollar {
+            font-size: 140px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #55efc4 0%, #00b894 50%, #55efc4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 40px rgba(85, 239, 196, 0.3));
+        }
+
+        .cover-title {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .cover-subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .cover-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #55efc4, transparent);
+            margin: 40px auto;
+        }
+
+        .cover-author {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.35);
+            letter-spacing: 1px;
+        }
+
+        .cover-author strong {
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+        }
+
+        .cover-footer {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 10;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 2px;
+        }
+
+        /* ===================== MAIN CONTENT ===================== */
+        .guide-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        /* ===================== TABLE OF CONTENTS ===================== */
+        .toc {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            page-break-after: always;
+        }
+
+        .toc h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .toc ol {
+            list-style: none;
+            counter-reset: toc-counter;
+        }
+
+        .toc ol li {
+            counter-increment: toc-counter;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .toc ol li:last-child {
+            border-bottom: none;
+        }
+
+        .toc ol li a {
+            color: #e0e0e0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: color 0.2s;
+        }
+
+        .toc ol li a:hover {
+            color: #55efc4;
+        }
+
+        .toc ol li a::before {
+            content: counter(toc-counter) ".";
+            font-weight: 700;
+            color: #55efc4;
+            min-width: 30px;
+            font-size: 14px;
+        }
+
+        /* ===================== TYPOGRAPHY ===================== */
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            margin-top: 80px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid rgba(85, 239, 196, 0.2);
+            page-break-before: always;
+        }
+
+        h1:first-of-type {
+            page-break-before: auto;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 40px;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #55efc4;
+            margin-top: 32px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #c8c8d0;
+        }
+
+        strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 60px 0;
+        }
+
+        /* ===================== LISTS ===================== */
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #c8c8d0;
+        }
+
+        li strong {
+            color: #fff;
+        }
+
+        /* ===================== CHECKLIST ===================== */
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .checklist li::before {
+            content: '';
+            display: inline-block;
+            min-width: 20px;
+            height: 20px;
+            border: 2px solid rgba(85, 239, 196, 0.4);
+            border-radius: 4px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        /* ===================== TABLES ===================== */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 24px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead th {
+            background: rgba(85, 239, 196, 0.1);
+            color: #55efc4;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(85, 239, 196, 0.15);
+        }
+
+        tbody td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #c8c8d0;
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        tbody tr:hover {
+            background: rgba(85, 239, 196, 0.03);
+        }
+
+        /* ===================== BLOCKQUOTES ===================== */
+        blockquote {
+            border-left: 3px solid #55efc4;
+            padding: 16px 24px;
+            margin: 20px 0;
+            background: rgba(85, 239, 196, 0.04);
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #b0b0b8;
+        }
+
+        /* ===================== INFO BOXES ===================== */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(85, 239, 196, 0.08), rgba(85, 239, 196, 0.03));
+            border: 1px solid rgba(85, 239, 196, 0.15);
+            border-radius: 10px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            color: #55efc4;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        /* ===================== PAGE FOOTER ===================== */
+        .page-footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 13px;
+        }
+
+        .section-footer {
+            text-align: center;
+            padding: 20px 0;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        /* ===================== FINAL CTA ===================== */
+        .final-section {
+            text-align: center;
+            padding: 40px;
+            background: rgba(85, 239, 196, 0.04);
+            border: 1px solid rgba(85, 239, 196, 0.1);
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+
+        .final-section p {
+            font-size: 20px;
+            font-weight: 700;
+            color: #55efc4;
+        }
+
+        /* ===================== NUMBERED LIST FOR ACTION PLAN ===================== */
+        .action-list {
+            list-style: none;
+            padding-left: 0;
+            counter-reset: action-counter;
+        }
+
+        .action-list li {
+            counter-increment: action-counter;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 12px 0;
+        }
+
+        .action-list li::before {
+            content: counter(action-counter);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(85, 239, 196, 0.15);
+            color: #55efc4;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        /* ===================== PRINT STYLES ===================== */
+        @media print {
+            body {
+                background: #fff !important;
+                color: #1a1a1a !important;
+                font-size: 11pt;
+                line-height: 1.6;
+            }
+
+            .cover-page {
+                background: #fff !important;
+                color: #1a1a1a !important;
+                border-bottom: 3px solid #000;
+            }
+
+            .cover-page .dot-grid,
+            .cover-page .glow,
+            .cover-page .circle-deco {
+                display: none !important;
+            }
+
+            .cover-dollar {
+                -webkit-text-fill-color: #00b894 !important;
+                color: #00b894 !important;
+                filter: none !important;
+                font-size: 100px;
+            }
+
+            .cover-title {
+                color: #1a1a1a !important;
+            }
+
+            .cover-subtitle {
+                color: #666 !important;
+            }
+
+            .cover-badge {
+                color: #00b894 !important;
+                border-color: #00b894 !important;
+            }
+
+            .cover-author, .cover-author strong {
+                color: #666 !important;
+            }
+
+            .cover-footer {
+                color: #999 !important;
+            }
+
+            .guide-wrapper {
+                padding: 20px 0;
+            }
+
+            h1 {
+                color: #1a1a1a !important;
+                border-bottom-color: #00b894 !important;
+                font-size: 22pt;
+            }
+
+            h2 {
+                color: #1a1a1a !important;
+                font-size: 16pt;
+            }
+
+            h3 {
+                color: #00b894 !important;
+                font-size: 13pt;
+            }
+
+            p, li, td {
+                color: #333 !important;
+            }
+
+            strong {
+                color: #1a1a1a !important;
+            }
+
+            .toc {
+                background: #f8f8f8 !important;
+                border-color: #ddd !important;
+            }
+
+            .toc h2 {
+                color: #1a1a1a !important;
+            }
+
+            .toc ol li a {
+                color: #333 !important;
+            }
+
+            .toc ol li a::before {
+                color: #00b894 !important;
+            }
+
+            .toc ol li {
+                border-bottom-color: #eee !important;
+            }
+
+            table {
+                border: 1px solid #ddd !important;
+            }
+
+            thead th {
+                background: #f0f0f0 !important;
+                color: #1a1a1a !important;
+                border-bottom-color: #ccc !important;
+            }
+
+            tbody td {
+                border-bottom-color: #eee !important;
+                color: #333 !important;
+            }
+
+            tbody tr:nth-child(even) {
+                background: #f8f8f8 !important;
+            }
+
+            tbody tr:hover {
+                background: transparent !important;
+            }
+
+            blockquote {
+                border-left-color: #00b894 !important;
+                background: #f8f8f8 !important;
+                color: #555 !important;
+            }
+
+            .highlight-box {
+                background: #f0faf5 !important;
+                border-color: #00b894 !important;
+            }
+
+            .highlight-box p {
+                color: #00b894 !important;
+            }
+
+            .checklist li::before {
+                border-color: #00b894 !important;
+            }
+
+            .final-section {
+                background: #f0faf5 !important;
+                border-color: #00b894 !important;
+            }
+
+            .final-section p {
+                color: #00b894 !important;
+            }
+
+            .action-list li::before {
+                background: #e0f5ee !important;
+                color: #00b894 !important;
+            }
+
+            .page-footer {
+                color: #999 !important;
+                border-top-color: #ddd !important;
+            }
+
+            .section-footer {
+                color: #bbb !important;
+            }
+
+            hr {
+                background: #ddd !important;
+            }
+
+            .table-wrapper {
+                border-color: #ddd !important;
+            }
+
+            a {
+                color: inherit !important;
+                text-decoration: none !important;
+            }
+
+            @page {
+                size: A4;
+                margin: 2cm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover-page">
+    <div class="dot-grid"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="circle-deco circle-deco-1"></div>
+    <div class="circle-deco circle-deco-2"></div>
+
+    <div class="cover-content">
+        <div class="cover-badge">A Practical Step-by-Step Guide</div>
+        <div class="cover-dollar">$100</div>
+        <h1 class="cover-title" style="margin-top:0; border-bottom:none; page-break-before:auto;">How to Make Your First $100 with AI Tools</h1>
+        <p class="cover-subtitle">10 proven methods. Real numbers. Step-by-step instructions.</p>
+        <div class="cover-divider"></div>
+        <p class="cover-author">
+            <strong>The "Knopka Bablo" Team</strong><br>
+            Version 1.0 &mdash; April 2026
+        </p>
+    </div>
+
+    <div class="cover-footer">Knopka Bablo &copy; 2026</div>
+</div>
+
+<!-- ==================== GUIDE CONTENT ==================== -->
+<div class="guide-wrapper">
+
+    <!-- TABLE OF CONTENTS -->
+    <nav class="toc" id="toc">
+        <h2>Table of Contents</h2>
+        <ol>
+            <li><a href="#ch1">Introduction</a></li>
+            <li><a href="#ch2">Who This Guide Is For</a></li>
+            <li><a href="#ch3">How AI Earning Works</a></li>
+            <li><a href="#ch4">Tool #1: ChatGPT — Copywriting & Content</a></li>
+            <li><a href="#ch5">Tool #2: Midjourney — Selling Images</a></li>
+            <li><a href="#ch6">Tool #3: ElevenLabs — Voiceover & Audio</a></li>
+            <li><a href="#ch7">Tool #4: Canva AI — Design Services</a></li>
+            <li><a href="#ch8">Tool #5: Runway ML — Video Editing</a></li>
+            <li><a href="#ch9">Tool #6: Claude — Analytics & Research</a></li>
+            <li><a href="#ch10">Tool #7: Synthesia — AI Video for Business</a></li>
+            <li><a href="#ch11">Tool #8: Jasper — Marketing Copy</a></li>
+            <li><a href="#ch12">Tool #9: Descript — Podcasts & Video</a></li>
+            <li><a href="#ch13">Tool #10: Notion AI — Productivity & Freelancing</a></li>
+            <li><a href="#ch14">Quick Start Checklist</a></li>
+            <li><a href="#ch15">Common Beginner Mistakes</a></li>
+            <li><a href="#ch16">Conclusion & Next Steps</a></li>
+        </ol>
+    </nav>
+
+    <!-- CHAPTER 1 -->
+    <h1 id="ch1">1. Introduction</h1>
+
+    <p>Artificial intelligence isn't the future. It's the present. Right now, thousands of people around the world are earning real money using AI tools. We're not talking about programmers or tech specialists — we're talking about ordinary people who learned to use these tools the right way.</p>
+
+    <p>This guide isn't theory. It's a practical action plan. Every tool we cover comes with a concrete earning scenario and real numbers. We don't promise millions overnight — we show you how to make your first $100, then scale from there.</p>
+
+    <p><strong>Why $100?</strong> Because it's a realistic first goal. Once you earn your first $100 with AI, you'll understand the mechanics. After that, the path to $1,000 and beyond becomes much clearer.</p>
+
+    <p><strong>What you need to get started:</strong></p>
+    <ul>
+        <li>A computer or laptop with internet</li>
+        <li>2-3 hours of free time per day</li>
+        <li>Willingness to learn and experiment</li>
+        <li>$0-$20 in initial investment (most tools have free tiers)</li>
+    </ul>
+
+    <p><strong>What you'll get from this guide:</strong></p>
+    <ul>
+        <li>10 proven ways to earn with AI</li>
+        <li>Step-by-step instructions for each method</li>
+        <li>Real numbers and realistic expectations</li>
+        <li>A quick start checklist</li>
+    </ul>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 2 -->
+    <h1 id="ch2">2. Who This Guide Is For</h1>
+
+    <p>This guide was created for you if you are:</p>
+
+    <p><strong>A student or young professional</strong> — you want to earn extra income without being tied to an office. AI tools let you work from anywhere in the world during your free time.</p>
+
+    <p><strong>A freelancer</strong> — you already work online but want to increase your income and automate repetitive tasks. AI helps you do in 1 hour what used to take 5.</p>
+
+    <p><strong>A beginner entrepreneur</strong> — you're looking for business ideas with minimal investment. AI lowers the barrier to entry in dozens of industries.</p>
+
+    <p><strong>A stay-at-home parent / remote worker</strong> — you want additional income while working from home on your own schedule.</p>
+
+    <p><strong>Anyone ready for change</strong> — you see how AI is changing the world and want to be among those who earn from it, not those who get replaced by it.</p>
+
+    <h3>What You DON'T Need</h3>
+
+    <ul>
+        <li>NO coding skills required</li>
+        <li>NO technical education needed</li>
+        <li>NO large starting capital</li>
+        <li>NO prior AI experience</li>
+    </ul>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 3 -->
+    <h1 id="ch3">3. How AI Earning Works</h1>
+
+    <p>Before diving into specific tools, let's understand the basic earning models:</p>
+
+    <h2>Model 1: Services on Demand (Freelancing)</h2>
+
+    <p>You use AI tools to fulfill client orders. For example, a client pays $50 for an article — you write it with ChatGPT in 30 minutes instead of 4 hours.</p>
+
+    <p><strong>Average income:</strong> $500-$3,000/month<br>
+    <strong>Time to start:</strong> 1-2 weeks</p>
+
+    <h2>Model 2: Digital Products</h2>
+
+    <p>You create products once and sell them repeatedly: templates, courses, images, audio. AI speeds up creation 5-10x.</p>
+
+    <p><strong>Average income:</strong> $200-$5,000/month (passive)<br>
+    <strong>Time to start:</strong> 2-4 weeks</p>
+
+    <h2>Model 3: Content Marketing</h2>
+
+    <p>You create content (blog, YouTube, social media) with AI and monetize through ads, affiliates, or sponsorships.</p>
+
+    <p><strong>Average income:</strong> $100-$2,000/month<br>
+    <strong>Time to start:</strong> 1-3 months</p>
+
+    <h2>Model 4: AI Automation for Business</h2>
+
+    <p>You help small businesses implement AI: chatbots, email automation, content generation.</p>
+
+    <p><strong>Average income:</strong> $1,000-$10,000/month<br>
+    <strong>Time to start:</strong> 2-4 weeks</p>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 4 -->
+    <h1 id="ch4">4. Tool #1: ChatGPT — Copywriting & Content</h1>
+
+    <h2>What It Is</h2>
+
+    <p>ChatGPT by OpenAI is the most powerful text AI assistant. It can write articles, social media posts, email newsletters, product descriptions, scripts — any text content.</p>
+
+    <h2>Earning Scenario: Freelance Copywriting</h2>
+
+    <h3>How Much You Can Earn</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price per unit</th>
+                    <th>Time to complete</th>
+                    <th>Orders/week</th>
+                    <th>Income/week</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Blog article (1,000 words)</td>
+                    <td>$15-$30</td>
+                    <td>30-45 min</td>
+                    <td>5-10</td>
+                    <td>$75-$300</td>
+                </tr>
+                <tr>
+                    <td>Instagram post</td>
+                    <td>$5-$10</td>
+                    <td>10-15 min</td>
+                    <td>10-20</td>
+                    <td>$50-$200</td>
+                </tr>
+                <tr>
+                    <td>Email newsletter</td>
+                    <td>$10-$25</td>
+                    <td>20-30 min</td>
+                    <td>5-10</td>
+                    <td>$50-$250</td>
+                </tr>
+                <tr>
+                    <td>Product description</td>
+                    <td>$3-$8</td>
+                    <td>5-10 min</td>
+                    <td>20-50</td>
+                    <td>$60-$400</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Realistic goal: $100 in your first week</p>
+    </div>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <p><strong>Step 1: Create a ChatGPT Account</strong></p>
+    <ul>
+        <li>Go to chat.openai.com</li>
+        <li>Sign up (free version is enough to start)</li>
+        <li>Optional: subscribe to ChatGPT Plus ($20/month) for GPT-4 access</li>
+    </ul>
+
+    <p><strong>Step 2: Learn to Write Prompts</strong></p>
+
+    <p>Bad prompt:</p>
+    <blockquote>"Write an article about marketing"</blockquote>
+
+    <p>Good prompt:</p>
+    <blockquote>"Write a blog article for an online clothing store. Topic: '5 Spring Fashion Trends for 2026'. Target audience: women aged 25-35. Tone: friendly, expert. Length: 1,000 words. Include practical outfit combination tips. SEO keywords: spring fashion, 2026 trends, stylish look."</blockquote>
+
+    <p><strong>Step 3: Create a Portfolio</strong></p>
+    <ul>
+        <li>Write 3-5 sample articles in different niches</li>
+        <li>Format them in Google Docs or Notion</li>
+        <li>Take screenshots of your best work</li>
+    </ul>
+
+    <p><strong>Step 4: Register on Freelance Platforms</strong></p>
+    <ul>
+        <li>Upwork (international market)</li>
+        <li>Fiverr (fixed prices)</li>
+        <li>Freelancer.com (competitive bidding)</li>
+    </ul>
+
+    <p><strong>Step 5: Start Taking Orders</strong></p>
+    <ul>
+        <li>Apply to 5-10 jobs daily</li>
+        <li>Start with lower prices for your first reviews</li>
+        <li>Gradually increase your rates</li>
+    </ul>
+
+    <h3>Pro Tips</h3>
+
+    <ol>
+        <li><strong>Specialize</strong> — "copywriter for restaurants" beats just "copywriter"</li>
+        <li><strong>Always edit</strong> — AI gives you a draft; your job is to add the human touch</li>
+        <li><strong>Use prompt templates</strong> — build a library of prompts for different content types</li>
+        <li><strong>Include SEO</strong> — clients pay more for search-optimized content</li>
+    </ol>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 5 -->
+    <h1 id="ch5">5. Tool #2: Midjourney — Selling Images</h1>
+
+    <h2>What It Is</h2>
+
+    <p>Midjourney is an AI image generator that creates photorealistic and artistic images from text descriptions. It works through Discord.</p>
+
+    <h2>Earning Scenario: Selling Stock Images & Prints</h2>
+
+    <h3>How Much You Can Earn</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Sales Channel</th>
+                    <th>Income per unit</th>
+                    <th>Potential/month</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Etsy (prints, posters)</td>
+                    <td>$5-$25 per sale</td>
+                    <td>$200-$2,000</td>
+                </tr>
+                <tr>
+                    <td>Adobe Stock</td>
+                    <td>$0.33-$3 per download</td>
+                    <td>$50-$500</td>
+                </tr>
+                <tr>
+                    <td>Shutterstock</td>
+                    <td>$0.25-$2 per download</td>
+                    <td>$30-$300</td>
+                </tr>
+                <tr>
+                    <td>Direct clients (logos, illustrations)</td>
+                    <td>$20-$100 per order</td>
+                    <td>$400-$2,000</td>
+                </tr>
+                <tr>
+                    <td>Print-on-demand (Redbubble, Merch)</td>
+                    <td>$2-$8 per sale</td>
+                    <td>$100-$1,000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Realistic goal: $100 in 2-3 weeks</p>
+    </div>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <p><strong>Step 1: Subscribe to Midjourney</strong></p>
+    <ul>
+        <li>Basic plan: $10/month (200 images)</li>
+        <li>Standard plan: $30/month (unlimited in relaxed mode)</li>
+    </ul>
+
+    <p><strong>Step 2: Learn Image Prompt Engineering</strong></p>
+
+    <p>Basic prompt:</p>
+    <blockquote>/imagine cozy coffee shop interior, morning light, watercolor style, warm colors --ar 3:4 --v 6</blockquote>
+
+    <p>Advanced prompt:</p>
+    <blockquote>/imagine minimalist logo design for organic food brand, green and earth tones, clean lines, professional, vector style, white background --ar 1:1 --v 6 --style raw</blockquote>
+
+    <p><strong>Step 3: Choose Your Niche and Sales Channel</strong></p>
+
+    <p>Most profitable niches:</p>
+    <ul>
+        <li>Minimalist posters and wall art</li>
+        <li>Children's book illustrations</li>
+        <li>Social media templates</li>
+        <li>Logos and branding</li>
+        <li>Stock photos for business</li>
+    </ul>
+
+    <p><strong>Step 4: Create and Upload Your First 20-30 Images</strong></p>
+    <ul>
+        <li>Generate 5-10 variations of each image</li>
+        <li>Select the best ones</li>
+        <li>Post-process in Canva or Photoshop (crop, text, frames)</li>
+        <li>Upload to your chosen platform with proper tags and descriptions</li>
+    </ul>
+
+    <p><strong>Step 5: Scale Up</strong></p>
+    <ul>
+        <li>Analyze which images sell best</li>
+        <li>Create more content in profitable niches</li>
+        <li>Expand to other platforms</li>
+    </ul>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 6 -->
+    <h1 id="ch6">6. Tool #3: ElevenLabs — Voiceover & Audio</h1>
+
+    <h2>What It Is</h2>
+
+    <p>ElevenLabs is an AI platform for generating realistic voice. It can voice text in different voices across 30+ languages, including English.</p>
+
+    <h2>Earning Scenario: Voiceover for YouTube & Business</h2>
+
+    <h3>How Much You Can Earn</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                    <th>Time to complete</th>
+                    <th>Potential/month</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>YouTube video voiceover (5-10 min)</td>
+                    <td>$10-$30</td>
+                    <td>15-30 min</td>
+                    <td>$200-$600</td>
+                </tr>
+                <tr>
+                    <td>Audiobooks (1 hour)</td>
+                    <td>$50-$150</td>
+                    <td>2-3 hrs</td>
+                    <td>$200-$600</td>
+                </tr>
+                <tr>
+                    <td>IVR / auto-attendant</td>
+                    <td>$20-$50</td>
+                    <td>15 min</td>
+                    <td>$100-$250</td>
+                </tr>
+                <tr>
+                    <td>Commercial voiceover</td>
+                    <td>$25-$75</td>
+                    <td>30 min</td>
+                    <td>$250-$750</td>
+                </tr>
+                <tr>
+                    <td>Presentation narration</td>
+                    <td>$15-$40</td>
+                    <td>20 min</td>
+                    <td>$150-$400</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Realistic goal: $100 in 1-2 weeks</p>
+    </div>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <p><strong>Step 1: Create an ElevenLabs Account</strong></p>
+    <ul>
+        <li>Free plan: 10,000 characters/month</li>
+        <li>Starter: $5/month — 30,000 characters</li>
+        <li>Creator: $22/month — 100,000 characters (recommended for earning)</li>
+    </ul>
+
+    <p><strong>Step 2: Choose or Create a Voice</strong></p>
+    <ul>
+        <li>The library has hundreds of ready-made voices</li>
+        <li>You can clone your own voice (with permission)</li>
+        <li>Choose voices appropriate for your target market</li>
+    </ul>
+
+    <p><strong>Step 3: Prepare a Demo Reel</strong></p>
+    <ul>
+        <li>Voice 3-5 short texts of different character:
+            <ul>
+                <li>Commercial (energetic)</li>
+                <li>Educational (calm, explanatory)</li>
+                <li>Audiobook (expressive, narrative)</li>
+            </ul>
+        </li>
+        <li>Save as MP3, organize into a portfolio</li>
+    </ul>
+
+    <p><strong>Step 4: Find Clients</strong></p>
+    <ul>
+        <li>YouTube channels that need voiceover</li>
+        <li>Online schools and courses</li>
+        <li>Advertising agencies</li>
+        <li>Podcasters who need intro/outro voiceover</li>
+    </ul>
+
+    <p><strong>Step 5: Deliver and Scale</strong></p>
+    <ul>
+        <li>Always do final editing in Audacity (free software)</li>
+        <li>Add music and sound effects for premium quality</li>
+        <li>Gradually increase prices as your portfolio grows</li>
+    </ul>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 7 -->
+    <h1 id="ch7">7. Tool #4: Canva AI — Design Services</h1>
+
+    <h2>What It Is</h2>
+
+    <p>Canva is an online design platform with powerful AI features: Magic Design, Magic Write, Background Remover, Text-to-Image, and more.</p>
+
+    <h2>Earning Scenario: Design for Small Business</h2>
+
+    <h3>How Much You Can Earn</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                    <th>Time to complete</th>
+                    <th>Potential/month</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Instagram post pack (10 posts)</td>
+                    <td>$30-$80</td>
+                    <td>1-2 hrs</td>
+                    <td>$300-$800</td>
+                </tr>
+                <tr>
+                    <td>Restaurant menu design</td>
+                    <td>$25-$50</td>
+                    <td>1 hr</td>
+                    <td>$100-$200</td>
+                </tr>
+                <tr>
+                    <td>Presentation (10-15 slides)</td>
+                    <td>$20-$50</td>
+                    <td>1-2 hrs</td>
+                    <td>$200-$500</td>
+                </tr>
+                <tr>
+                    <td>Website/ad banners</td>
+                    <td>$10-$25</td>
+                    <td>20-30 min</td>
+                    <td>$200-$500</td>
+                </tr>
+                <tr>
+                    <td>Brand kit (logo + style)</td>
+                    <td>$50-$150</td>
+                    <td>3-5 hrs</td>
+                    <td>$200-$600</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Realistic goal: $100 in your first week</p>
+    </div>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <p><strong>Step 1: Get Canva Pro</strong></p>
+    <ul>
+        <li>Free version is limited</li>
+        <li>Canva Pro: $13/month — all AI features, template library, Brand Kit</li>
+        <li>30-day free trial available</li>
+    </ul>
+
+    <p><strong>Step 2: Master the AI Features</strong></p>
+    <ul>
+        <li><strong>Magic Design</strong> — upload a photo or describe an idea, AI creates the design</li>
+        <li><strong>Magic Write</strong> — generates text right inside the design</li>
+        <li><strong>Background Remover</strong> — removes backgrounds with one click</li>
+        <li><strong>Magic Eraser</strong> — removes objects from images</li>
+        <li><strong>Text-to-Image</strong> — generates images from description</li>
+    </ul>
+
+    <p><strong>Step 3: Build a Portfolio of 5-10 Projects</strong></p>
+    <ul>
+        <li>Create designs for fictional brands</li>
+        <li>Show variety: posts, banners, presentations, menus</li>
+        <li>Format as PDF or a Behance page</li>
+    </ul>
+
+    <p><strong>Step 4: Find Clients</strong></p>
+    <ul>
+        <li>Local small businesses (cafes, shops, salons)</li>
+        <li>Freelance platforms</li>
+        <li>Entrepreneur groups on Facebook/Reddit</li>
+        <li>Cold outreach: find businesses with poor design and offer improvements</li>
+    </ul>
+
+    <p><strong>Step 5: Work Efficiently</strong></p>
+    <ul>
+        <li>Create templates for recurring orders</li>
+        <li>Use Brand Kit to save client styles</li>
+        <li>Offer monthly packages (e.g., 20 posts/month for $100-$200)</li>
+    </ul>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 8 -->
+    <h1 id="ch8">8. Tool #5: Runway ML — Video Editing</h1>
+
+    <h2>What It Is</h2>
+
+    <p>Runway ML is an AI platform for video editing and generation. It can create video from text, remove objects from video, replace backgrounds, and much more.</p>
+
+    <h2>Earning Scenario: Video Editing & Reels</h2>
+
+    <h3>How Much You Can Earn</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                    <th>Time to complete</th>
+                    <th>Potential/month</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Reels/TikTok for business (1 pc)</td>
+                    <td>$10-$30</td>
+                    <td>20-40 min</td>
+                    <td>$200-$600</td>
+                </tr>
+                <tr>
+                    <td>Ad video (30 sec)</td>
+                    <td>$30-$80</td>
+                    <td>1-2 hrs</td>
+                    <td>$300-$800</td>
+                </tr>
+                <tr>
+                    <td>Video background removal</td>
+                    <td>$5-$15</td>
+                    <td>10 min</td>
+                    <td>$100-$300</td>
+                </tr>
+                <tr>
+                    <td>Reels package (5/week)</td>
+                    <td>$50-$150</td>
+                    <td>3-5 hrs</td>
+                    <td>$200-$600</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Realistic goal: $100 in 2 weeks</p>
+    </div>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <p><strong>Step 1: Sign Up for Runway</strong></p>
+    <ul>
+        <li>Free plan: limited generations</li>
+        <li>Standard: $12/month — 625 credits</li>
+        <li>Pro: $28/month — unlimited generations (recommended)</li>
+    </ul>
+
+    <p><strong>Step 2: Master Key Features</strong></p>
+    <ul>
+        <li><strong>Gen-3 Alpha</strong> — generate video from text or image</li>
+        <li><strong>Remove Background</strong> — background removal in video</li>
+        <li><strong>Inpainting</strong> — remove or replace objects</li>
+        <li><strong>Super Slow Motion</strong> — AI slow-motion</li>
+        <li><strong>Color Grade</strong> — automatic color correction</li>
+    </ul>
+
+    <p><strong>Step 3: Create a Demo Portfolio</strong></p>
+    <ul>
+        <li>Make 3-5 short reels in different styles</li>
+        <li>Show before/after effects</li>
+        <li>Upload to YouTube or Vimeo</li>
+    </ul>
+
+    <p><strong>Step 4: Target Clients</strong></p>
+    <ul>
+        <li>Restaurants, cafes (daily content)</li>
+        <li>E-commerce stores (product video reviews)</li>
+        <li>Bloggers (batch editing)</li>
+        <li>Ad agencies (outsourced editing)</li>
+    </ul>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 9 -->
+    <h1 id="ch9">9. Tool #6: Claude — Analytics & Research</h1>
+
+    <h2>What It Is</h2>
+
+    <p>Claude by Anthropic is an AI assistant that excels at analytics, research, information structuring, and writing complex texts.</p>
+
+    <h2>Earning Scenario: Analytics & Research on Demand</h2>
+
+    <h3>How Much You Can Earn</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                    <th>Time to complete</th>
+                    <th>Potential/month</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Market analysis (report)</td>
+                    <td>$30-$80</td>
+                    <td>2-3 hrs</td>
+                    <td>$300-$800</td>
+                </tr>
+                <tr>
+                    <td>Business plan</td>
+                    <td>$50-$150</td>
+                    <td>3-5 hrs</td>
+                    <td>$200-$600</td>
+                </tr>
+                <tr>
+                    <td>Competitive analysis</td>
+                    <td>$25-$60</td>
+                    <td>1-2 hrs</td>
+                    <td>$250-$600</td>
+                </tr>
+                <tr>
+                    <td>Resumes & cover letters</td>
+                    <td>$10-$25</td>
+                    <td>20-30 min</td>
+                    <td>$200-$500</td>
+                </tr>
+                <tr>
+                    <td>Legal/technical documents</td>
+                    <td>$30-$100</td>
+                    <td>2-4 hrs</td>
+                    <td>$300-$1,000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Realistic goal: $100 in your first week</p>
+    </div>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <p><strong>Step 1: Get Access to Claude</strong></p>
+    <ul>
+        <li>Free access: claude.ai</li>
+        <li>Pro subscription: $20/month — more messages and priority</li>
+    </ul>
+
+    <p><strong>Step 2: Learn to Give Structured Tasks</strong></p>
+
+    <p>Example prompt for market analysis:</p>
+    <blockquote>"Conduct an analysis of the food delivery market in the US. Include: market size, key players and their shares, 2026 trends, SWOT analysis for a new healthy food delivery service. Format: structured report with tables and charts."</blockquote>
+
+    <p><strong>Step 3: Define Your Specialization</strong></p>
+    <ul>
+        <li>Marketing analytics</li>
+        <li>Financial research</li>
+        <li>HR and recruiting</li>
+        <li>Legal documents</li>
+        <li>Technical writing</li>
+    </ul>
+
+    <p><strong>Step 4: Offer Your Services</strong></p>
+    <ul>
+        <li>Startups (business plans, pitch decks)</li>
+        <li>Marketers (competitor analysis, market reports)</li>
+        <li>Students (research assistance — ethically!)</li>
+        <li>Businesses (document workflow automation)</li>
+    </ul>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 10 -->
+    <h1 id="ch10">10. Tool #7: Synthesia — AI Video for Business</h1>
+
+    <h2>What It Is</h2>
+
+    <p>Synthesia is a platform for creating videos with AI avatars. You write text — AI creates a video with a realistic "person" who narrates it. Supports 130+ languages.</p>
+
+    <h2>Earning Scenario: Corporate Videos & Training Content</h2>
+
+    <h3>How Much You Can Earn</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                    <th>Time to complete</th>
+                    <th>Potential/month</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Training video (5 min)</td>
+                    <td>$50-$150</td>
+                    <td>1-2 hrs</td>
+                    <td>$200-$600</td>
+                </tr>
+                <tr>
+                    <td>Business greeting video</td>
+                    <td>$20-$50</td>
+                    <td>30 min</td>
+                    <td>$200-$500</td>
+                </tr>
+                <tr>
+                    <td>Training video series (5 pcs)</td>
+                    <td>$200-$500</td>
+                    <td>5-8 hrs</td>
+                    <td>$400-$1,000</td>
+                </tr>
+                <tr>
+                    <td>Landing page video</td>
+                    <td>$50-$100</td>
+                    <td>1-2 hrs</td>
+                    <td>$200-$400</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Realistic goal: $100 in 2 weeks</p>
+    </div>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <p><strong>Step 1: Get Access to Synthesia</strong></p>
+    <ul>
+        <li>Starter: $22/month — 10 min of video</li>
+        <li>Creator: $67/month — 30 min of video (recommended)</li>
+    </ul>
+
+    <p><strong>Step 2: Learn the Platform</strong></p>
+    <ul>
+        <li>Choose an avatar from the library or create your own</li>
+        <li>Write a script (use ChatGPT for writing)</li>
+        <li>Add slides, images, text</li>
+        <li>Generate video</li>
+    </ul>
+
+    <p><strong>Step 3: Define Target Clients</strong></p>
+    <ul>
+        <li>Companies needing training videos for employees</li>
+        <li>Online schools and courses</li>
+        <li>SaaS companies (product tour videos)</li>
+        <li>Recruiting agencies (video job postings)</li>
+    </ul>
+
+    <p><strong>Step 4: Create Package Offers</strong></p>
+    <ul>
+        <li>"Starter Package": 3 videos of 3-5 min = $200-$400</li>
+        <li>"Course": 10 training videos = $500-$1,000</li>
+        <li>"Monthly Content": 4 videos/month = $200-$400/month</li>
+    </ul>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 11 -->
+    <h1 id="ch11">11. Tool #8: Jasper — Marketing Copy</h1>
+
+    <h2>What It Is</h2>
+
+    <p>Jasper is an AI platform specialized in marketing text. It has templates for every type of marketing content: ads, email, landing pages, social media.</p>
+
+    <h2>Earning Scenario: Marketing Copywriting</h2>
+
+    <h3>How Much You Can Earn</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                    <th>Time to complete</th>
+                    <th>Potential/month</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Meta Ads pack (5 variants)</td>
+                    <td>$25-$50</td>
+                    <td>30-45 min</td>
+                    <td>$250-$500</td>
+                </tr>
+                <tr>
+                    <td>Email series (5 emails)</td>
+                    <td>$30-$80</td>
+                    <td>1-2 hrs</td>
+                    <td>$300-$800</td>
+                </tr>
+                <tr>
+                    <td>Landing page copy</td>
+                    <td>$40-$100</td>
+                    <td>1-2 hrs</td>
+                    <td>$200-$500</td>
+                </tr>
+                <tr>
+                    <td>Content plan + copy (month)</td>
+                    <td>$100-$300</td>
+                    <td>4-6 hrs</td>
+                    <td>$400-$1,200</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Realistic goal: $100 in your first week</p>
+    </div>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <p><strong>Step 1: Subscribe to Jasper</strong></p>
+    <ul>
+        <li>Creator: $39/month</li>
+        <li>Pro: $59/month (recommended — includes SEO & analytics)</li>
+        <li>7-day free trial</li>
+    </ul>
+
+    <p><strong>Step 2: Master the Templates</strong></p>
+    <ul>
+        <li>AIDA Framework (Attention, Interest, Desire, Action)</li>
+        <li>PAS Framework (Problem, Agitate, Solution)</li>
+        <li>Facebook/Google Ad Copy</li>
+        <li>Email Subject Lines</li>
+        <li>Product Descriptions</li>
+        <li>Blog Post Intro/Outline</li>
+    </ul>
+
+    <p><strong>Step 3: Build Your Portfolio</strong></p>
+    <ul>
+        <li>Write marketing materials for 3-5 fictional brands</li>
+        <li>Show different formats: ads, email, landing pages</li>
+        <li>Add A/B variants for each piece</li>
+    </ul>
+
+    <p><strong>Step 4: Offer Services</strong></p>
+    <ul>
+        <li>E-commerce businesses (product descriptions, ads)</li>
+        <li>Startups (landing page copy)</li>
+        <li>Marketing agencies (outsourced copywriting)</li>
+        <li>Info-business (email funnels, course ads)</li>
+    </ul>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 12 -->
+    <h1 id="ch12">12. Tool #9: Descript — Podcasts & Video</h1>
+
+    <h2>What It Is</h2>
+
+    <p>Descript is an AI platform for editing audio and video through text. You edit the transcription — and the audio/video changes automatically. It also has features for removing "ums", silence, and improving audio quality.</p>
+
+    <h2>Earning Scenario: Podcast Production</h2>
+
+    <h3>How Much You Can Earn</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                    <th>Time to complete</th>
+                    <th>Potential/month</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Podcast editing (1 hr)</td>
+                    <td>$20-$50</td>
+                    <td>30-60 min</td>
+                    <td>$400-$1,000</td>
+                </tr>
+                <tr>
+                    <td>Show notes + transcription</td>
+                    <td>$10-$25</td>
+                    <td>15-20 min</td>
+                    <td>$200-$500</td>
+                </tr>
+                <tr>
+                    <td>Video podcast editing</td>
+                    <td>$30-$60</td>
+                    <td>1-2 hrs</td>
+                    <td>$300-$600</td>
+                </tr>
+                <tr>
+                    <td>Full podcast package (edit + notes + clips)</td>
+                    <td>$50-$100</td>
+                    <td>1.5-2 hrs</td>
+                    <td>$500-$1,000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Realistic goal: $100 in 1-2 weeks</p>
+    </div>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <p><strong>Step 1: Get Descript</strong></p>
+    <ul>
+        <li>Free plan: 1 hr transcription</li>
+        <li>Hobbyist: $24/month — 10 hrs transcription</li>
+        <li>Pro: $33/month — unlimited transcription</li>
+    </ul>
+
+    <p><strong>Step 2: Master the Basic Workflow</strong></p>
+    <ol>
+        <li>Upload audio — automatic transcription</li>
+        <li>Remove filler words with one click</li>
+        <li>Remove pauses and silence</li>
+        <li>Improve audio quality (Studio Sound)</li>
+        <li>Add intro/outro</li>
+        <li>Export in the desired format</li>
+    </ol>
+
+    <p><strong>Step 3: Find Podcasters</strong></p>
+    <ul>
+        <li>Search on Apple Podcasts / Spotify — find podcasts in your niche</li>
+        <li>Write to owners: "I can save you 3-5 hours per week on editing"</li>
+        <li>Offer a free trial edit of 1 episode</li>
+    </ul>
+
+    <p><strong>Step 4: Scale Through Packages</strong></p>
+    <ul>
+        <li>"1 episode/week" — $80-$150/month</li>
+        <li>"2 episodes/week" — $150-$280/month</li>
+        <li>"Full production" — $300-$500/month</li>
+    </ul>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 13 -->
+    <h1 id="ch13">13. Tool #10: Notion AI — Productivity & Freelancing</h1>
+
+    <h2>What It Is</h2>
+
+    <p>Notion AI is a built-in AI assistant in Notion that helps organize information, write text, create databases, analyze data, and automate workflows.</p>
+
+    <h2>Earning Scenario: Setting Up Productivity Systems for Business</h2>
+
+    <h3>How Much You Can Earn</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                    <th>Time to complete</th>
+                    <th>Potential/month</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Notion setup for teams</td>
+                    <td>$50-$200</td>
+                    <td>3-5 hrs</td>
+                    <td>$200-$800</td>
+                </tr>
+                <tr>
+                    <td>CRM system in Notion</td>
+                    <td>$100-$300</td>
+                    <td>5-8 hrs</td>
+                    <td>$300-$900</td>
+                </tr>
+                <tr>
+                    <td>Notion templates (passive income)</td>
+                    <td>$5-$30 per template</td>
+                    <td>one-time</td>
+                    <td>$100-$1,000</td>
+                </tr>
+                <tr>
+                    <td>Notion consulting (hourly)</td>
+                    <td>$20-$50/hr</td>
+                    <td>1-2 hrs</td>
+                    <td>$200-$500</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="highlight-box">
+        <p>Realistic goal: $100 in 2 weeks</p>
+    </div>
+
+    <h3>Step-by-Step Instructions</h3>
+
+    <p><strong>Step 1: Become a Notion Expert</strong></p>
+    <ul>
+        <li>Free plan is sufficient for learning</li>
+        <li>Notion AI: +$10/month per member</li>
+        <li>Learn formulas, databases, table relations</li>
+    </ul>
+
+    <p><strong>Step 2: Create and Sell Templates</strong></p>
+
+    <p>Most popular templates:</p>
+    <ul>
+        <li>Finance tracker</li>
+        <li>Freelancer CRM</li>
+        <li>Content planner</li>
+        <li>Habit tracker</li>
+        <li>GTD system (Getting Things Done)</li>
+        <li>Student planner</li>
+    </ul>
+
+    <p>Platforms for selling:</p>
+    <ul>
+        <li>Gumroad</li>
+        <li>Notion Marketplace</li>
+        <li>Etsy</li>
+    </ul>
+
+    <p><strong>Step 3: Offer Setup Services</strong></p>
+    <ul>
+        <li>Small businesses wanting to systematize processes</li>
+        <li>Startups that need documentation and knowledge bases</li>
+        <li>Freelancers wanting to automate their accounting</li>
+    </ul>
+
+    <p><strong>Step 4: Automate with AI</strong></p>
+    <ul>
+        <li>Use Notion AI to auto-fill databases</li>
+        <li>Create AI assistants for different tasks</li>
+        <li>Automate reports and analytics</li>
+    </ul>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 14 -->
+    <h1 id="ch14">14. Quick Start Checklist</h1>
+
+    <h2>Week 1: Preparation (2-3 hours)</h2>
+
+    <ul class="checklist">
+        <li>Decide which tool interests you most</li>
+        <li>Sign up and get free access</li>
+        <li>Complete a basic tutorial (YouTube, documentation)</li>
+        <li>Create 2-3 test projects for your portfolio</li>
+        <li>Register on 1-2 freelance platforms</li>
+    </ul>
+
+    <h2>Week 2: First Clients (3-4 hours/day)</h2>
+
+    <ul class="checklist">
+        <li>Set up your freelance platform profile</li>
+        <li>Upload your portfolio</li>
+        <li>Apply to 10+ jobs/orders</li>
+        <li>Offer a discount or free trial for your first 2-3 clients</li>
+        <li>Get your first reviews</li>
+    </ul>
+
+    <h2>Week 3: Scaling (4-5 hours/day)</h2>
+
+    <ul class="checklist">
+        <li>Raise your prices by 20-30%</li>
+        <li>Add a second tool or service</li>
+        <li>Offer package deals to existing clients</li>
+        <li>Ask satisfied clients for referrals</li>
+        <li>Create a system for tracking orders and income</li>
+    </ul>
+
+    <h2>Week 4: Stabilization ($100+ achieved)</h2>
+
+    <ul class="checklist">
+        <li>Identify your most profitable niche/service</li>
+        <li>Automate routine processes</li>
+        <li>Raise prices to market rates</li>
+        <li>Set a new goal: $500/month</li>
+        <li>Start building a recurring client base</li>
+    </ul>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 15 -->
+    <h1 id="ch15">15. Common Beginner Mistakes</h1>
+
+    <h2>Mistake 1: "I'll sell AI content as-is"</h2>
+
+    <p><strong>Problem:</strong> Clients immediately spot unedited AI text. It's templated, lacking personality, and often contains errors.</p>
+
+    <p><strong>Solution:</strong> ALWAYS edit and add your expertise. AI is your tool, not your replacement. Your value is in curation, editing, and adapting to the specific client.</p>
+
+    <h2>Mistake 2: "I need to master everything at once"</h2>
+
+    <p><strong>Problem:</strong> You subscribe to 5 tools, spend your entire budget on subscriptions, and achieve results with none.</p>
+
+    <p><strong>Solution:</strong> Start with ONE tool. Get to the result ($100). Then add the next one.</p>
+
+    <h2>Mistake 3: "AI will do everything for me"</h2>
+
+    <p><strong>Problem:</strong> You think pressing a button is enough and money will pour in. But AI needs good prompts, editing, and understanding of client needs.</p>
+
+    <p><strong>Solution:</strong> Invest time in learning prompt engineering. This is your key skill. The difference between a beginner's prompt and a professional's is the difference between $5 and $50 per task.</p>
+
+    <h2>Mistake 4: "I'm selling too cheaply"</h2>
+
+    <p><strong>Problem:</strong> You charge $2 per post, work 12 hours a day, and burn out.</p>
+
+    <p><strong>Solution:</strong> Start with lower prices for your first reviews (2-3 orders), then raise to market rates. Your price should reflect the result for the client, not the time you spent.</p>
+
+    <h2>Mistake 5: "Waiting for the perfect moment"</h2>
+
+    <p><strong>Problem:</strong> "I'll study a bit more," "I'll prepare a bit more," "I'll start Monday"...</p>
+
+    <p><strong>Solution:</strong> Start TODAY. Even if your first step is just registering on a platform — that's progress. There will never be a perfect moment.</p>
+
+    <div class="section-footer">Knopka Bablo &copy; 2026</div>
+    <hr>
+
+    <!-- CHAPTER 16 -->
+    <h1 id="ch16">16. Conclusion & Next Steps</h1>
+
+    <h2>What We Covered</h2>
+
+    <p>You're holding 10 proven ways to earn with AI tools. Each one can bring you your first $100, and then much more.</p>
+
+    <h2>Your Action Plan for Today</h2>
+
+    <ol class="action-list">
+        <li><strong>Choose ONE tool</strong> — the one that resonates most with your skills</li>
+        <li><strong>Sign up</strong> — right now, while your motivation is fresh</li>
+        <li><strong>Create your first project</strong> — even if it's not perfect</li>
+        <li><strong>Register on a freelance platform</strong> — set up your profile</li>
+        <li><strong>Apply for your first order</strong> — today!</li>
+    </ol>
+
+    <h2>Realistic Expectations</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Period</th>
+                    <th>Expected income</th>
+                    <th>Effort level</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Week 1</td>
+                    <td>$0-$30</td>
+                    <td>Learning + first attempts</td>
+                </tr>
+                <tr>
+                    <td>Week 2</td>
+                    <td>$20-$80</td>
+                    <td>First clients</td>
+                </tr>
+                <tr>
+                    <td>Week 3</td>
+                    <td>$50-$150</td>
+                    <td>Steady orders</td>
+                </tr>
+                <tr>
+                    <td>Month 2</td>
+                    <td>$200-$500</td>
+                    <td>Growing prices and base</td>
+                </tr>
+                <tr>
+                    <td>Month 3+</td>
+                    <td>$500-$2,000+</td>
+                    <td>Scaling</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Final Word</h2>
+
+    <p>AI tools aren't a magic wand. They're a powerful tool in the hands of a motivated person. The difference between someone earning $0 and someone earning $1,000+ per month is action.</p>
+
+    <p>You've already taken the first step — you read this guide. Now take the second one — start acting.</p>
+
+    <div class="final-section">
+        <p>Your first $100 is waiting for you. Start now.</p>
+    </div>
+
+    <hr>
+
+    <p style="text-align:center; color: rgba(255,255,255,0.4); font-style:italic;">Thank you for choosing the "How to Make Your First $100 with AI Tools" guide!<br>
+    Have questions? Write to us — we're always happy to help.</p>
+
+    <!-- FINAL FOOTER -->
+    <div class="page-footer">
+        &copy; 2026 Knopka Bablo. All rights reserved.
+    </div>
+
+</div>
+
+</body>
+</html>

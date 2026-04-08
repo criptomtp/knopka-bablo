@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оформлення замовлення | Кнопка Бабло</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--card:#12121a;--accent:#6c5ce7;--green:#00b894;
+  --text:#dfe6e9;--text-dim:#a0a8b0;--accent-glow:rgba(108,92,231,.25);
+  --green-glow:rgba(0,184,148,.2);--radius:14px;
+}
+html{font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none}
+
+/* HEADER */
+.header{background:rgba(10,10,15,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(108,92,231,.12);padding:0 24px}
+.header-inner{max-width:600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:1.15rem}
+.logo span{color:var(--accent)}
+.back-link{color:var(--text-dim);font-size:.9rem;transition:color .2s}
+.back-link:hover{color:var(--text)}
+
+/* MAIN */
+.main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.checkout-card{background:var(--card);border:1px solid rgba(108,92,231,.15);border-radius:var(--radius);padding:40px;max-width:480px;width:100%;position:relative;overflow:hidden}
+.checkout-card::before{content:'';position:absolute;top:-60%;right:-40%;width:300px;height:300px;background:radial-gradient(circle,var(--accent-glow),transparent 70%);pointer-events:none}
+
+/* ORDER SUMMARY */
+.order-summary{background:var(--bg);border-radius:12px;padding:20px;margin-bottom:28px;border:1px solid rgba(255,255,255,.04)}
+.order-row{display:flex;justify-content:space-between;align-items:center}
+.order-product{font-weight:600;font-size:.95rem;max-width:260px}
+.order-price{font-weight:800;font-size:1.2rem;color:var(--green);white-space:nowrap}
+.order-old{font-size:.82rem;color:var(--text-dim);text-decoration:line-through;text-align:right;margin-top:2px}
+.order-divider{border:none;border-top:1px solid rgba(255,255,255,.06);margin:14px 0}
+.order-total{font-weight:800;font-size:1.1rem}
+.order-total-price{font-weight:900;font-size:1.3rem;color:var(--green)}
+
+/* FORM */
+.form-label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--text-dim)}
+.form-input{width:100%;background:var(--bg);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;color:var(--text);font-size:1rem;outline:none;transition:border-color .3s}
+.form-input::placeholder{color:rgba(255,255,255,.25)}
+.form-input:focus{border-color:var(--accent)}
+.form-hint{font-size:.78rem;color:var(--text-dim);margin-top:6px}
+.form-group{margin-bottom:24px}
+
+/* PAY BUTTON */
+.pay-btn{display:block;width:100%;background:linear-gradient(135deg,var(--accent),#a29bfe);color:#fff;padding:16px;border:none;border-radius:12px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s;margin-bottom:20px}
+.pay-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--accent-glow)}
+
+/* BADGES */
+.badges{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.badge{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--text-dim)}
+.badge-icon{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.badge-icon.green{background:var(--green-glow);color:var(--green)}
+
+.guarantee{text-align:center;background:var(--bg);border-radius:12px;padding:20px;border:1px solid rgba(0,184,148,.15)}
+.guarantee-icon{font-size:2rem;margin-bottom:8px}
+.guarantee-title{font-weight:700;font-size:.95rem;margin-bottom:4px;color:var(--green)}
+.guarantee-text{font-size:.82rem;color:var(--text-dim)}
+
+/* FOOTER */
+.footer{text-align:center;padding:24px;color:var(--text-dim);font-size:.8rem;border-top:1px solid rgba(255,255,255,.04)}
+
+@media(max-width:540px){
+  .checkout-card{padding:24px 20px}
+  .main{padding:24px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo"><span>Кнопка</span> Бабло</div>
+    <a href="index.html" class="back-link">&larr; На головну</a>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="checkout-card">
+    <h1 style="font-size:1.4rem;font-weight:800;margin-bottom:24px;text-align:center">Оформлення замовлення</h1>
+
+    <!-- ORDER SUMMARY -->
+    <div class="order-summary">
+      <div class="order-row">
+        <div class="order-product">Як заробити перші $100 з AI-інструментами</div>
+        <div>
+          <div class="order-price">$9.99</div>
+          <div class="order-old">$29.99</div>
+        </div>
+      </div>
+      <hr class="order-divider">
+      <div class="order-row">
+        <div class="order-total">Всього до оплати:</div>
+        <div class="order-total-price">$9.99</div>
+      </div>
+    </div>
+
+    <!-- EMAIL FORM -->
+    <form id="checkoutForm" onsubmit="return handleSubmit(event)">
+      <div class="form-group">
+        <label class="form-label" for="email">Ваш Email</label>
+        <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+        <div class="form-hint">На цю адресу ми надішлемо PDF-гайд</div>
+      </div>
+
+      <button type="submit" class="pay-btn" id="payBtn">
+        Оплатити $9.99
+      </button>
+    </form>
+
+    <!-- TRUST BADGES -->
+    <div class="badges">
+      <div class="badge">
+        <div class="badge-icon">&#x1F512;</div>
+        <span>Безпечна оплата</span>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">&#x26A1;</div>
+        <span>Миттєвий доступ</span>
+      </div>
+      <div class="badge">
+        <div class="badge-icon green">&#x2714;</div>
+        <span>SSL шифрування</span>
+      </div>
+    </div>
+
+    <!-- GUARANTEE -->
+    <div class="guarantee">
+      <div class="guarantee-icon">&#x1F6E1;&#xFE0F;</div>
+      <div class="guarantee-title">30 днів гарантія повернення грошей</div>
+      <div class="guarantee-text">Якщо гайд вам не підійде &mdash; поверніть 100% оплати без жодних запитань.</div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  Кнопка Бабло &copy; 2026. Всі права захищені.
+</footer>
+
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  var email=document.getElementById('email').value.trim();
+  if(!email)return false;
+
+  var btn=document.getElementById('payBtn');
+  btn.textContent='Обробка...';
+  btn.style.opacity='0.7';
+  btn.style.pointerEvents='none';
+
+  setTimeout(function(){
+    window.location.href='thankyou.html?email='+encodeURIComponent(email);
+  },1200);
+
+  return false;
+}
+</script>
+
+</body>
+</html>

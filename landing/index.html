@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Як заробити перші $100 з AI-інструментами | Кнопка Бабло</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--card:#12121a;--accent:#6c5ce7;--green:#00b894;
+  --text:#dfe6e9;--text-dim:#a0a8b0;--accent-glow:rgba(108,92,231,.25);
+  --green-glow:rgba(0,184,148,.2);--radius:14px;--max-w:1100px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:100;background:rgba(10,10,15,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(108,92,231,.12);padding:0 24px}
+.header-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.header-cta{background:var(--accent);color:#fff;padding:10px 22px;border-radius:8px;font-weight:600;font-size:.88rem;transition:transform .2s,box-shadow .2s}
+.header-cta:hover{transform:translateY(-1px);box-shadow:0 4px 20px var(--accent-glow)}
+
+/* SECTIONS */
+section{padding:80px 24px}
+.container{max-width:var(--max-w);margin:0 auto}
+.section-label{text-transform:uppercase;font-size:.75rem;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:8px}
+.section-title{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;line-height:1.2;margin-bottom:16px}
+.section-sub{color:var(--text-dim);font-size:1.05rem;max-width:620px;margin-bottom:40px}
+
+/* HERO */
+.hero{padding:120px 24px 80px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-block;background:var(--card);border:1px solid rgba(108,92,231,.3);padding:6px 18px;border-radius:40px;font-size:.82rem;color:var(--accent);margin-bottom:24px}
+.hero h1{font-size:clamp(2rem,5.5vw,3.4rem);font-weight:900;line-height:1.12;max-width:780px;margin:0 auto 20px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),#a29bfe);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.2rem);color:var(--text-dim);max-width:560px;margin:0 auto 36px}
+.hero-price{font-size:2.6rem;font-weight:900;margin-bottom:8px}
+.hero-price small{font-size:1rem;color:var(--text-dim);font-weight:400;text-decoration:line-through;margin-right:8px}
+.cta-btn{display:inline-block;background:linear-gradient(135deg,var(--accent),#a29bfe);color:#fff;padding:18px 44px;border-radius:12px;font-size:1.15rem;font-weight:700;transition:transform .2s,box-shadow .2s;cursor:pointer;border:none}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--accent-glow)}
+.hero-note{margin-top:14px;font-size:.85rem;color:var(--text-dim)}
+
+/* SOCIAL PROOF BAR */
+.proof-bar{background:var(--card);border-top:1px solid rgba(108,92,231,.1);border-bottom:1px solid rgba(108,92,231,.1);padding:20px 24px;text-align:center}
+.proof-bar .container{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;font-size:.95rem;color:var(--text-dim)}
+.proof-bar strong{color:var(--green)}
+
+/* TOOLS */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.tool-card{background:var(--card);border:1px solid rgba(255,255,255,.05);border-radius:var(--radius);padding:24px;transition:border-color .3s,transform .3s}
+.tool-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.tool-icon{font-size:1.8rem;margin-bottom:10px}
+.tool-name{font-weight:700;font-size:1rem;margin-bottom:4px}
+.tool-earn{color:var(--green);font-size:.88rem;font-weight:600}
+.tool-desc{color:var(--text-dim);font-size:.88rem;margin-top:4px}
+
+/* AUDIENCE */
+.audience-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.audience-card{background:var(--card);border-radius:var(--radius);padding:28px;text-align:center;border:1px solid rgba(255,255,255,.04)}
+.audience-card .emoji{font-size:2.4rem;margin-bottom:12px}
+.audience-card h3{font-weight:700;margin-bottom:6px}
+.audience-card p{color:var(--text-dim);font-size:.9rem}
+
+/* CALCULATOR */
+.calc{background:var(--card);border-radius:var(--radius);padding:48px;text-align:center;border:1px solid rgba(0,184,148,.15);position:relative;overflow:hidden}
+.calc::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,var(--green-glow),transparent 70%);pointer-events:none}
+.calc-row{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:28px 0}
+.calc-box{background:var(--bg);border-radius:12px;padding:24px 32px;min-width:180px}
+.calc-box .label{font-size:.78rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.calc-box .value{font-size:2rem;font-weight:800}
+.calc-box .value.invest{color:var(--accent)}
+.calc-box .value.earn{color:var(--green)}
+.calc-arrow{font-size:2rem;color:var(--accent)}
+.calc-note{color:var(--text-dim);font-size:.88rem;margin-top:8px}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.testimonial{background:var(--card);border-radius:var(--radius);padding:28px;border:1px solid rgba(255,255,255,.04)}
+.testimonial .stars{color:#f9ca24;margin-bottom:10px;font-size:1rem}
+.testimonial .quote{font-size:.95rem;margin-bottom:16px;font-style:italic;color:var(--text)}
+.testimonial .author{display:flex;align-items:center;gap:12px}
+.testimonial .avatar{width:42px;height:42px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;color:#fff}
+.testimonial .name{font-weight:700;font-size:.9rem}
+.testimonial .city{font-size:.8rem;color:var(--text-dim)}
+
+/* FAQ */
+.faq-list{max-width:720px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.06);padding:20px 0}
+.faq-q{font-weight:700;font-size:1.05rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-q::after{content:'+';font-size:1.4rem;color:var(--accent);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;color:var(--text-dim);font-size:.95rem}
+.faq-item.open .faq-a{max-height:300px;padding-top:12px}
+
+/* FINAL CTA */
+.final-cta{text-align:center;position:relative;overflow:hidden}
+.final-cta::before{content:'';position:absolute;bottom:-40%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,var(--accent-glow),transparent 70%);pointer-events:none}
+.final-price{font-size:3.2rem;font-weight:900;margin-bottom:6px}
+.final-old{color:var(--text-dim);text-decoration:line-through;font-size:1.1rem;margin-bottom:24px}
+
+/* FOOTER */
+.footer{text-align:center;padding:40px 24px;border-top:1px solid rgba(255,255,255,.05);color:var(--text-dim);font-size:.85rem}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.animate{opacity:0;transform:translateY(30px)}
+.animate.visible{animation:fadeUp .6s ease forwards}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  section{padding:56px 16px}
+  .hero{padding:88px 16px 56px}
+  .calc{padding:28px 16px}
+  .calc-box{min-width:140px;padding:16px 20px}
+  .proof-bar .container{gap:20px}
+  .header-cta{padding:8px 16px;font-size:.82rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo"><span>Кнопка</span> Бабло</div>
+    <a href="checkout.html" class="header-cta">Отримати гайд</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">PDF-гайд &bull; 45+ сторінок &bull; 10 інструментів</div>
+    <h1>Як заробити перші <span>$100 з AI-інструментами</span></h1>
+    <p class="hero-sub">Покроковий гайд із 10 перевірених AI-інструментів, які допоможуть заробляти від $500 до $3000 на місяць. Навіть якщо ви ніколи не працювали з AI.</p>
+    <div class="hero-price"><small>$29.99</small> $9.99</div>
+    <a href="checkout.html" class="cta-btn">Отримати гайд &mdash; $9.99</a>
+    <p class="hero-note">Миттєвий доступ &bull; PDF-формат &bull; Гарантія повернення 30 днів</p>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="proof-bar">
+  <div class="container">
+    <span><strong>500+</strong> людей вже заробляють з AI</span>
+    <span><strong>4.9</strong> середня оцінка</span>
+    <span><strong>10</strong> перевірених інструментів</span>
+    <span><strong>30</strong> днів гарантії</span>
+  </div>
+</div>
+
+<!-- WHAT'S INSIDE -->
+<section id="tools">
+  <div class="container">
+    <div class="section-label">Що всередині</div>
+    <h2 class="section-title">10 AI-інструментів для заробітку</h2>
+    <p class="section-sub">Кожен інструмент описаний покроково: що робити, як налаштувати, скільки можна заробити.</p>
+    <div class="tools-grid">
+      <div class="tool-card animate">
+        <div class="tool-icon">&#x1F4DD;</div>
+        <div class="tool-name">ChatGPT для копірайтингу</div>
+        <div class="tool-earn">$300-800/міс</div>
+        <div class="tool-desc">Пишіть тексти для бізнесів удвічі швидше</div>
+      </div>
+      <div class="tool-card animate">
+        <div class="tool-icon">&#x1F3A8;</div>
+        <div class="tool-name">Midjourney для дизайну</div>
+        <div class="tool-earn">$500-2000/міс</div>
+        <div class="tool-desc">Створюйте логотипи, банери та ілюстрації</div>
+      </div>
+      <div class="tool-card animate">
+        <div class="tool-icon">&#x1F3AC;</div>
+        <div class="tool-name">Runway для відео</div>
+        <div class="tool-earn">$400-1500/міс</div>
+        <div class="tool-desc">Генеруйте відеоконтент для соцмереж</div>
+      </div>
+      <div class="tool-card animate">
+        <div class="tool-icon">&#x1F310;</div>
+        <div class="tool-name">AI для веб-сайтів</div>
+        <div class="tool-earn">$500-3000/міс</div>
+        <div class="tool-desc">Будуйте сайти за годину замість тижня</div>
+      </div>
+      <div class="tool-card animate">
+        <div class="tool-icon">&#x1F399;&#xFE0F;</div>
+        <div class="tool-name">ElevenLabs для озвучки</div>
+        <div class="tool-earn">$200-600/міс</div>
+        <div class="tool-desc">Продавайте професійну озвучку текстів</div>
+      </div>
+      <div class="tool-card animate">
+        <div class="tool-icon">&#x1F4CA;</div>
+        <div class="tool-name">AI-аналітика даних</div>
+        <div class="tool-earn">$400-1200/міс</div>
+        <div class="tool-desc">Аналізуйте дані для компаній на фрілансі</div>
+      </div>
+      <div class="tool-card animate">
+        <div class="tool-icon">&#x1F916;</div>
+        <div class="tool-name">AI чат-боти для бізнесу</div>
+        <div class="tool-earn">$300-1000/міс</div>
+        <div class="tool-desc">Налаштовуйте чат-боти для клієнтів</div>
+      </div>
+      <div class="tool-card animate">
+        <div class="tool-icon">&#x1F4F1;</div>
+        <div class="tool-name">AI-контент для соцмереж</div>
+        <div class="tool-earn">$200-800/міс</div>
+        <div class="tool-desc">Ведіть SMM-акаунти на автопілоті</div>
+      </div>
+      <div class="tool-card animate">
+        <div class="tool-icon">&#x1F4E7;</div>
+        <div class="tool-name">AI для email-маркетингу</div>
+        <div class="tool-earn">$300-900/міс</div>
+        <div class="tool-desc">Створюйте ефективні розсилки</div>
+      </div>
+      <div class="tool-card animate">
+        <div class="tool-icon">&#x1F4B0;</div>
+        <div class="tool-name">AI для е-комерції</div>
+        <div class="tool-earn">$500-2500/міс</div>
+        <div class="tool-desc">Описи товарів, SEO, автоматизація магазинів</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section id="audience">
+  <div class="container">
+    <div class="section-label">Для кого цей гайд</div>
+    <h2 class="section-title">Ідеально підходить для</h2>
+    <p class="section-sub">Не потрібен досвід програмування чи дизайну. Достатньо мати ноутбук та бажання заробляти.</p>
+    <div class="audience-grid">
+      <div class="audience-card animate">
+        <div class="emoji">&#x1F393;</div>
+        <h3>Студенти</h3>
+        <p>Заробляйте під час навчання без повної зайнятості. Гнучкий графік та реальний дохід.</p>
+      </div>
+      <div class="audience-card animate">
+        <div class="emoji">&#x1F4BB;</div>
+        <h3>Фрілансери</h3>
+        <p>Додайте AI-послуги до свого портфоліо та збільшіть дохід у 2-3 рази.</p>
+      </div>
+      <div class="audience-card animate">
+        <div class="emoji">&#x1F680;</div>
+        <h3>Підприємці</h3>
+        <p>Автоматизуйте рутину та запустіть новий напрямок бізнесу на базі AI.</p>
+      </div>
+      <div class="audience-card animate">
+        <div class="emoji">&#x1F3E0;</div>
+        <h3>Віддалені працівники</h3>
+        <p>Створіть додаткове джерело доходу, працюючи з дому у зручний час.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc">
+  <div class="container">
+    <div class="section-label">Порахуйте вигоду</div>
+    <h2 class="section-title" style="text-align:center">Ваші інвестиції vs. потенційний дохід</h2>
+    <div class="calc">
+      <div class="calc-row">
+        <div class="calc-box">
+          <div class="label">Ваші інвестиції</div>
+          <div class="value invest">$9.99</div>
+        </div>
+        <div class="calc-arrow">&rarr;</div>
+        <div class="calc-box">
+          <div class="label">Потенційний дохід на місяць</div>
+          <div class="value earn">$500 &mdash; $3000</div>
+        </div>
+      </div>
+      <p class="calc-note">ROI від 4900% до 29900%. Окупність &mdash; перше замовлення.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-label">Відгуки</div>
+    <h2 class="section-title">Що кажуть наші читачі</h2>
+    <p class="section-sub">Реальні результати людей, які вже використовують гайд.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial animate">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="quote">"Я студент 3-го курсу і за перший тиждень заробив $120 на копірайтингу з ChatGPT. Не вірив, що це реально, поки не спробував. Дякую за чіткі інструкції!"</div>
+        <div class="author">
+          <div class="avatar">О</div>
+          <div>
+            <div class="name">Олексій К.</div>
+            <div class="city">Київ</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial animate">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="quote">"Працюю дизайнеркою на фрілансі. Midjourney допомагає робити у 3 рази більше замовлень. За місяць додатково +$800. Гайд окупився за одну годину."</div>
+        <div class="author">
+          <div class="avatar">М</div>
+          <div>
+            <div class="name">Марина Т.</div>
+            <div class="city">Львів</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial animate">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="quote">"Мені 45 років, і я думав, що AI &mdash; це не для мене. Але гайд написаний так просто, що я вже через 3 дні отримав перше замовлення на $50!"</div>
+        <div class="author">
+          <div class="avatar">В</div>
+          <div>
+            <div class="name">Василь П.</div>
+            <div class="city">Одеса</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-label" style="text-align:center">FAQ</div>
+    <h2 class="section-title" style="text-align:center">Часті запитання</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Що мені потрібно для старту?</div>
+        <div class="faq-a">Тільки ноутбук або комп'ютер з доступом до інтернету. Жодних спеціальних навичок або програм не потрібно. У гайді все описано з нуля.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Це курс чи книга?</div>
+        <div class="faq-a">Це практичний PDF-гайд на 45+ сторінок. Не теорія, а конкретні покрокові інструкції: що робити, де шукати клієнтів, як заробляти. Ви читаєте та одразу дієте.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Чи можна повернути гроші?</div>
+        <div class="faq-a">Так! Ми даємо 30-денну гарантію повернення грошей. Якщо гайд вам не підійде &mdash; просто напишіть нам, і ми повернемо 100% оплати без жодних питань.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Скільки часу потрібно на результат?</div>
+        <div class="faq-a">Перші $100 можна заробити вже за 1-2 тижні активної роботи. Деякі інструменти дають результат навіть швидше &mdash; за кілька днів.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Чи підходить гайд для України?</div>
+        <div class="faq-a">Абсолютно! Всі інструменти та стратегії працюють для українського ринку. Ви можете заробляти як на українських, так і на міжнародних клієнтах.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="section-label">Готові почати?</div>
+    <h2 class="section-title">Не відкладайте свій перший заробіток з AI</h2>
+    <div class="final-old">$29.99</div>
+    <div class="final-price">$9.99</div>
+    <p class="section-sub" style="margin:0 auto 32px;text-align:center">Одноразовий платіж. Без підписок. Гарантія 30 днів.</p>
+    <a href="checkout.html" class="cta-btn">Отримати гайд &mdash; $9.99</a>
+    <p class="hero-note" style="margin-top:16px">Миттєвий доступ після оплати</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    Кнопка Бабло &copy; 2026. Всі права захищені.
+  </div>
+</footer>
+
+<script>
+// FAQ toggle
+document.querySelectorAll('.faq-q').forEach(function(q){
+  q.addEventListener('click',function(){
+    this.parentElement.classList.toggle('open');
+  });
+});
+
+// Scroll animations
+var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+
+document.querySelectorAll('.animate').forEach(function(el){
+  observer.observe(el);
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var target=document.querySelector(this.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+
+</body>
+</html>

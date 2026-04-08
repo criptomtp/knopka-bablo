@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Як заробити перші $100 з AI-інструментами | Кнопка Бабло</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(160deg, #0a0a0f 0%, #0d0d1a 30%, #1a1a2e 60%, #16213e 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Dot grid pattern */
+        .dot-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, rgba(85, 239, 196, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Decorative circles */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -80px;
+            border: 1px solid rgba(85, 239, 196, 0.08);
+        }
+
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            top: -50px;
+            right: -30px;
+            border: 1px solid rgba(85, 239, 196, 0.05);
+        }
+
+        .circle-3 {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            left: -150px;
+            border: 1px solid rgba(108, 92, 231, 0.08);
+        }
+
+        .circle-4 {
+            width: 200px;
+            height: 200px;
+            bottom: 80px;
+            right: 60px;
+            border: 1px solid rgba(85, 239, 196, 0.06);
+        }
+
+        .circle-5 {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            background: radial-gradient(circle, rgba(85, 239, 196, 0.04) 0%, transparent 70%);
+        }
+
+        .circle-6 {
+            width: 120px;
+            height: 120px;
+            bottom: 25%;
+            right: 15%;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.04) 0%, transparent 70%);
+        }
+
+        /* Decorative lines */
+        .deco-line {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .line-1 {
+            top: 15%;
+            left: 5%;
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(85, 239, 196, 0.2), transparent);
+        }
+
+        .line-2 {
+            bottom: 20%;
+            right: 8%;
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(108, 92, 231, 0.2));
+        }
+
+        .line-3 {
+            top: 30%;
+            right: 12%;
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(180deg, rgba(85, 239, 196, 0.15), transparent);
+        }
+
+        .line-4 {
+            bottom: 35%;
+            left: 8%;
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(180deg, transparent, rgba(108, 92, 231, 0.15));
+        }
+
+        /* Glowing orbs */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(80px);
+        }
+
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            top: -50px;
+            right: 10%;
+            background: rgba(85, 239, 196, 0.06);
+        }
+
+        .orb-2 {
+            width: 250px;
+            height: 250px;
+            bottom: 10%;
+            left: 5%;
+            background: rgba(108, 92, 231, 0.06);
+        }
+
+        .orb-3 {
+            width: 200px;
+            height: 200px;
+            top: 40%;
+            left: 30%;
+            background: rgba(85, 239, 196, 0.03);
+        }
+
+        /* Small floating dots */
+        .float-dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(85, 239, 196, 0.3);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .float-dot:nth-child(1) { top: 12%; left: 20%; }
+        .float-dot:nth-child(2) { top: 25%; right: 25%; background: rgba(108, 92, 231, 0.3); }
+        .float-dot:nth-child(3) { bottom: 30%; left: 15%; }
+        .float-dot:nth-child(4) { bottom: 15%; right: 20%; background: rgba(108, 92, 231, 0.3); }
+        .float-dot:nth-child(5) { top: 45%; left: 8%; width: 3px; height: 3px; }
+        .float-dot:nth-child(6) { top: 60%; right: 10%; width: 3px; height: 3px; background: rgba(108, 92, 231, 0.25); }
+
+        /* Main content */
+        .cover {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            padding: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border: 1px solid rgba(85, 239, 196, 0.3);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #55efc4;
+            margin-bottom: 50px;
+            background: rgba(85, 239, 196, 0.05);
+        }
+
+        .dollar {
+            font-size: 140px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #55efc4 0%, #00b894 50%, #55efc4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 40px rgba(85, 239, 196, 0.3)) drop-shadow(0 0 80px rgba(85, 239, 196, 0.15));
+            position: relative;
+        }
+
+        .dollar::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 40px;
+            background: radial-gradient(ellipse, rgba(85, 239, 196, 0.15) 0%, transparent 70%);
+            filter: blur(10px);
+        }
+
+        .title {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #55efc4, transparent);
+            margin: 40px auto;
+        }
+
+        .author {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.35);
+            letter-spacing: 1px;
+        }
+
+        .author strong {
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .footer-brand {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* Neural network decoration */
+        .neural-node {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            border: 1px solid rgba(85, 239, 196, 0.2);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .neural-node::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: rgba(85, 239, 196, 0.3);
+            transform: translate(-50%, -50%);
+        }
+
+        .node-1 { top: 18%; left: 30%; }
+        .node-2 { top: 22%; right: 28%; }
+        .node-3 { bottom: 28%; left: 22%; }
+        .node-4 { bottom: 22%; right: 30%; }
+        .node-5 { top: 40%; left: 6%; }
+        .node-6 { top: 55%; right: 5%; }
+
+        /* Connector lines between nodes (CSS pseudo-elements) */
+        .connector {
+            position: absolute;
+            height: 1px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.08;
+        }
+
+        .connector-1 {
+            top: 20%;
+            left: 31%;
+            width: 120px;
+            background: linear-gradient(90deg, rgba(85, 239, 196, 0.3), transparent);
+            transform: rotate(5deg);
+        }
+
+        .connector-2 {
+            bottom: 25%;
+            left: 23%;
+            width: 100px;
+            background: linear-gradient(90deg, rgba(108, 92, 231, 0.3), transparent);
+            transform: rotate(-10deg);
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: linear-gradient(160deg, #0a0a0f 0%, #0d0d1a 30%, #1a1a2e 60%, #16213e 100%);
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            @page {
+                size: A4;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background decorations -->
+    <div class="dot-grid"></div>
+
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+    <div class="circle circle-4"></div>
+    <div class="circle circle-5"></div>
+    <div class="circle circle-6"></div>
+
+    <div class="deco-line line-1"></div>
+    <div class="deco-line line-2"></div>
+    <div class="deco-line line-3"></div>
+    <div class="deco-line line-4"></div>
+
+    <div class="float-dot"></div>
+    <div class="float-dot"></div>
+    <div class="float-dot"></div>
+    <div class="float-dot"></div>
+    <div class="float-dot"></div>
+    <div class="float-dot"></div>
+
+    <div class="neural-node node-1"></div>
+    <div class="neural-node node-2"></div>
+    <div class="neural-node node-3"></div>
+    <div class="neural-node node-4"></div>
+    <div class="neural-node node-5"></div>
+    <div class="neural-node node-6"></div>
+
+    <div class="connector connector-1"></div>
+    <div class="connector connector-2"></div>
+
+    <!-- Main content -->
+    <div class="cover">
+        <div class="badge">Практичний покроковий гайд</div>
+
+        <div class="dollar">$100</div>
+
+        <h1 class="title">Як заробити перші $100 з AI-інструментами</h1>
+
+        <p class="subtitle">10 перевірених способів. Реальні цифри. Покрокові інструкції.</p>
+
+        <div class="divider"></div>
+
+        <p class="author">
+            <strong>Команда "Кнопка Бабло"</strong><br>
+            Версія 1.0 &mdash; Квітень 2026
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-brand">Кнопка Бабло</div>
+        <div class="footer-text">&copy; 2026</div>
+    </div>
+</body>
+</html>
