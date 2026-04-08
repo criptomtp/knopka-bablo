@@ -313,6 +313,36 @@
   .tag-ads { background: #e1705530; color: var(--red); }
   .tag-launch { background: #00b89430; color: var(--green-light); }
 
+  /* VIEW BUTTON */
+  .task-links {
+    display: none;
+    margin-top: 6px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .task-item.checked .task-links { display: flex; }
+  .task-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: #6c5ce720;
+    border: 1px solid #6c5ce740;
+    border-radius: 6px;
+    color: var(--accent-light);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .task-link:hover {
+    background: #6c5ce740;
+    border-color: var(--accent-light);
+  }
+  .task-link-icon {
+    font-size: 0.85rem;
+  }
+
   /* MONEY CALCULATOR */
   .calc-section {
     max-width: 800px;
@@ -449,52 +479,58 @@
       </div>
     </div>
     <div class="day-tasks">
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"plan.md","url":"docs/plan.md"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Створити план проєкту</div>
           <div class="task-desc">Чеклист на 3 дні з усіма задачами</div>
           <span class="task-tag tag-content">план</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"guide-ua.md","url":"content/guide-ua.md"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Написати гайд українською (20-30 стор.)</div>
           <div class="task-desc">Вступ + 10 AI-інструментів + інструкції + чеклист</div>
           <span class="task-tag tag-content">контент</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"meta-ads-ua.md","url":"ads/meta-ads-ua.md"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Написати 3 варіанти реклами Meta Ads</div>
           <div class="task-desc">FOMO + соц. доказ + прямий бенефіт, CTA $9.99</div>
           <span class="task-tag tag-ads">реклама</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"guide-en.md","url":"content/guide-en.md"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Написати гайд англійською</div>
           <div class="task-desc">Переклад та адаптація для EN-аудиторії</div>
           <span class="task-tag tag-content">контент</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"meta-ads-en.md","url":"ads/meta-ads-en.md"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Написати 3 варіанти реклами англійською</div>
           <div class="task-desc">Адаптація рекламних текстів для EN</div>
           <span class="task-tag tag-ads">реклама</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"emails-ua.md","url":"content/emails-ua.md"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Підготувати email-шаблони</div>
           <div class="task-desc">Welcome + Follow-up Day+1 + Follow-up Day+3</div>
           <span class="task-tag tag-content">контент</span>
+          <div class="task-links"></div>
         </div>
       </div>
     </div>
@@ -516,60 +552,67 @@
       </div>
     </div>
     <div class="day-tasks">
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"cover.html","url":"landing/cover.html"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Дизайн обкладинки PDF</div>
           <div class="task-desc">Яскрава обкладинка з назвою, "$100", AI-елементами</div>
           <span class="task-tag tag-design">дизайн</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"guide-ua.pdf","url":"landing/guide-ua.pdf"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Зверстати PDF з гайдом (UA)</div>
           <div class="task-desc">Стильний PDF з обкладинкою, змістом, ілюстраціями</div>
           <span class="task-tag tag-design">дизайн</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"guide-en.pdf","url":"landing/guide-en.pdf"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Зверстати PDF з гайдом (EN)</div>
           <div class="task-desc">Англійська версія PDF</div>
           <span class="task-tag tag-design">дизайн</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"preview.pdf","url":"landing/preview.pdf"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Створити превʼю (перші 3 сторінки)</div>
           <div class="task-desc">Безкоштовний лід-магніт для залучення</div>
           <span class="task-tag tag-design">дизайн</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"index.html","url":"landing/index.html"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Зробити лендінг (продажна сторінка)</div>
           <div class="task-desc">Hero + бенефіти + ціна + кнопка купити</div>
           <span class="task-tag tag-tech">лендінг</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"checkout.html","url":"landing/checkout.html"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Підключити оплату ($9.99)</div>
           <div class="task-desc">Monobank / LiqPay / Stripe — кнопка "Купити"</div>
           <span class="task-tag tag-tech">платіжка</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"thankyou.html","url":"landing/thankyou.html"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Thank you page + автоматична доставка PDF</div>
           <div class="task-desc">Після оплати — миттєве завантаження + email з файлом</div>
           <span class="task-tag tag-tech">автоматизація</span>
+          <div class="task-links"></div>
         </div>
       </div>
     </div>
@@ -591,44 +634,49 @@
       </div>
     </div>
     <div class="day-tasks">
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"ads-creatives/","url":"ads"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Створити рекламні креативи (зображення)</div>
           <div class="task-desc">Банери 1080x1080 + Stories 1080x1920</div>
           <span class="task-tag tag-ads">реклама</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"pixel-setup.md","url":"docs/pixel-setup.md"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Налаштувати Meta Pixel на лендінгу</div>
           <div class="task-desc">Відстеження конверсій: ViewContent, Purchase</div>
           <span class="task-tag tag-tech">аналітика</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"campaign-setup.md","url":"docs/campaign-setup.md"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Створити кампанію в Meta Ads</div>
           <div class="task-desc">Conversions, UA 22-45, інтереси: AI/фріланс/заробіток</div>
           <span class="task-tag tag-ads">реклама</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"email-setup.md","url":"docs/email-setup.md"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Налаштувати email-автоматизацію</div>
           <div class="task-desc">SendPulse / MailerLite: welcome + 2 follow-up</div>
           <span class="task-tag tag-tech">автоматизація</span>
+          <div class="task-links"></div>
         </div>
       </div>
-      <div class="task-item" >
+      <div class="task-item" data-links='[{"name":"test-report.md","url":"docs/test-report.md"}]'>
         <div class="task-check">&#10003;</div>
         <div class="task-info">
           <div class="task-name">Тест воронки від початку до кінця</div>
           <div class="task-desc">Клік на рекламу -> лендінг -> оплата -> PDF -> email</div>
           <span class="task-tag tag-launch">тест</span>
+          <div class="task-links"></div>
         </div>
       </div>
       <div class="task-item" >
@@ -692,14 +740,30 @@
 </div>
 
 <script>
-  // --- Init: mark tasks done based on hardcoded completion state ---
-  // This state is updated by the dev (me) when tasks are actually completed.
-  // Tasks are indexed 0-19 across all 3 days.
+  // --- Config ---
+  const REPO = 'https://github.com/criptomtp/knopka-bablo/blob/main/';
+  // Tasks indexed 0-19 across all 3 days. Updated by dev when actually done.
   const COMPLETED = [0, 1, 2]; // D1: plan, guide-ua, meta-ads-ua
 
   function init() {
     document.querySelectorAll('.task-item').forEach((item, i) => {
       if (COMPLETED.includes(i)) item.classList.add('checked');
+
+      // Render file links
+      const linksData = item.getAttribute('data-links');
+      const container = item.querySelector('.task-links');
+      if (linksData && container) {
+        const links = JSON.parse(linksData);
+        links.forEach(link => {
+          const a = document.createElement('a');
+          a.className = 'task-link';
+          a.href = REPO + link.url;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.innerHTML = '<span class="task-link-icon">&#128196;</span> ' + link.name;
+          container.appendChild(a);
+        });
+      }
     });
     updateProgress();
   }
