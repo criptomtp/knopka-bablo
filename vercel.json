@@ -1,0 +1,6 @@
+{
+  "outputDirectory": "landing",
+  "rewrites": [
+    { "source": "/", "destination": "/dashboard.html" }
+  ]
+}
