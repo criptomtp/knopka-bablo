@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кнопка Бабло — Дашборд проєкту</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0f;
+    --card: #12121a;
+    --card-hover: #1a1a28;
+    --accent: #6c5ce7;
+    --accent-light: #a29bfe;
+    --green: #00b894;
+    --green-light: #55efc4;
+    --yellow: #fdcb6e;
+    --red: #e17055;
+    --text: #dfe6e9;
+    --text-dim: #636e72;
+    --border: #2d3436;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 40px 20px 20px;
+    position: relative;
+  }
+  .header h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, var(--accent-light), var(--green-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .header p {
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+
+  /* GOAL BANNER */
+  .goal-banner {
+    max-width: 800px;
+    margin: 24px auto;
+    padding: 28px 32px;
+    background: linear-gradient(135deg, #6c5ce720, #00b89420);
+    border: 1px solid #6c5ce740;
+    border-radius: 16px;
+    text-align: center;
+  }
+  .goal-banner .goal-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-light);
+    margin-bottom: 8px;
+  }
+  .goal-banner .goal-amount {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--green-light), var(--yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .goal-banner .goal-desc {
+    color: var(--text-dim);
+    margin-top: 8px;
+    font-size: 1rem;
+  }
+  .goal-banner .goal-timeline {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 16px;
+    background: var(--accent);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    max-width: 800px;
+    margin: 0 auto 32px;
+    padding: 0 20px;
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .progress-header span {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+  .progress-header strong {
+    color: var(--green-light);
+    font-size: 1.1rem;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 12px;
+    background: var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 6px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  /* FUNNEL VISUAL */
+  .funnel {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .funnel-step {
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+    padding: 16px 8px;
+    position: relative;
+  }
+  .funnel-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 8px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    transition: all 0.3s;
+  }
+  .funnel-step.done .funnel-icon {
+    border-color: var(--green);
+    background: #00b89420;
+  }
+  .funnel-step.active .funnel-icon {
+    border-color: var(--accent);
+    background: #6c5ce720;
+    box-shadow: 0 0 20px #6c5ce740;
+  }
+  .funnel-step.locked .funnel-icon {
+    opacity: 0.4;
+  }
+  .funnel-name {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+  .funnel-step.done .funnel-name { color: var(--green-light); }
+  .funnel-step.active .funnel-name { color: var(--accent-light); }
+  .funnel-arrow {
+    color: var(--border);
+    font-size: 1.2rem;
+    margin: 0 -4px;
+    padding-bottom: 20px;
+  }
+
+  /* DAYS */
+  .days-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .day-card:hover { border-color: #444; }
+  .day-card.current { border-color: var(--accent); }
+
+  .day-header {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-header:hover { background: var(--card-hover); }
+
+  .day-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .day-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+  .day-1 .day-badge { background: #6c5ce730; color: var(--accent-light); }
+  .day-2 .day-badge { background: #fdcb6e30; color: var(--yellow); }
+  .day-3 .day-badge { background: #00b89430; color: var(--green-light); }
+
+  .day-title { font-weight: 700; font-size: 1.05rem; }
+  .day-subtitle { font-size: 0.8rem; color: var(--text-dim); }
+
+  .day-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .day-counter {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    min-width: 50px;
+    text-align: right;
+  }
+  .day-chevron {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    transition: transform 0.3s;
+  }
+  .day-card.open .day-chevron { transform: rotate(90deg); }
+
+  .day-tasks {
+    display: none;
+    padding: 0 24px 20px;
+  }
+  .day-card.open .day-tasks { display: block; }
+
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #1e1e2e;
+    transition: opacity 0.3s;
+  }
+  .task-item:last-child { border-bottom: none; }
+
+  .task-check {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    transition: all 0.2s;
+    font-size: 0.8rem;
+    color: transparent;
+  }
+  .task-item.checked .task-check {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  .task-info { flex: 1; }
+  .task-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+  .task-item.checked .task-name {
+    text-decoration: line-through;
+    color: var(--text-dim);
+  }
+  .task-desc {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+  .task-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .tag-content { background: #6c5ce730; color: var(--accent-light); }
+  .tag-design { background: #fdcb6e30; color: var(--yellow); }
+  .tag-tech { background: #00b89430; color: var(--green-light); }
+  .tag-ads { background: #e1705530; color: var(--red); }
+  .tag-launch { background: #00b89430; color: var(--green-light); }
+
+  /* MONEY CALCULATOR */
+  .calc-section {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+  }
+  .calc-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .calc-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #1e1e2e;
+    font-size: 0.9rem;
+  }
+  .calc-row:last-child { border: none; }
+  .calc-row .label { color: var(--text-dim); }
+  .calc-row .value { font-weight: 600; }
+  .calc-row.total {
+    font-size: 1.1rem;
+    padding-top: 14px;
+    margin-top: 4px;
+    border-top: 2px solid var(--accent);
+    border-bottom: none;
+  }
+  .calc-row.total .value {
+    color: var(--green-light);
+    font-size: 1.3rem;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.6rem; }
+    .goal-banner .goal-amount { font-size: 2.5rem; }
+    .funnel { gap: 0; }
+    .funnel-step { min-width: 70px; padding: 10px 4px; }
+    .funnel-icon { width: 40px; height: 40px; font-size: 1.1rem; }
+    .funnel-name { font-size: 0.7rem; }
+    .funnel-arrow { font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>Кнопка Бабло</h1>
+  <p>Автоматична воронка продажу PDF-гайду</p>
+</div>
+
+<!-- GOAL -->
+<div class="goal-banner">
+  <div class="goal-label">Фінальна ціль</div>
+  <div class="goal-amount">$9.99 / продаж</div>
+  <div class="goal-desc">Гайд "Як заробити перші $100 з AI" — автоматичні продажі через Meta Ads</div>
+  <div class="goal-timeline">3 дні до запуску</div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="progress-header">
+    <span>Загальний прогрес</span>
+    <strong id="progress-text">0 / 20 задач</strong>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+</div>
+
+<!-- FUNNEL VISUAL -->
+<div class="funnel">
+  <div class="funnel-step done" id="fs-content">
+    <div class="funnel-icon">&#9997;</div>
+    <div class="funnel-name">Контент</div>
+  </div>
+  <div class="funnel-arrow">&#10132;</div>
+  <div class="funnel-step active" id="fs-design">
+    <div class="funnel-icon">&#127912;</div>
+    <div class="funnel-name">Дизайн</div>
+  </div>
+  <div class="funnel-arrow">&#10132;</div>
+  <div class="funnel-step locked" id="fs-landing">
+    <div class="funnel-icon">&#127760;</div>
+    <div class="funnel-name">Лендінг</div>
+  </div>
+  <div class="funnel-arrow">&#10132;</div>
+  <div class="funnel-step locked" id="fs-ads">
+    <div class="funnel-icon">&#128226;</div>
+    <div class="funnel-name">Реклама</div>
+  </div>
+  <div class="funnel-arrow">&#10132;</div>
+  <div class="funnel-step locked" id="fs-money">
+    <div class="funnel-icon">&#128176;</div>
+    <div class="funnel-name">Продажі</div>
+  </div>
+</div>
+
+<!-- DAY CARDS -->
+<div class="days-container">
+
+  <!-- DAY 1 -->
+  <div class="day-card day-1 open current" data-day="1">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-left">
+        <div class="day-badge">D1</div>
+        <div>
+          <div class="day-title">Контент та реклама</div>
+          <div class="day-subtitle">Написати гайд + рекламні тексти</div>
+        </div>
+      </div>
+      <div class="day-right">
+        <div class="day-counter"><span class="done-count">0</span>/6</div>
+        <div class="day-chevron">&#9656;</div>
+      </div>
+    </div>
+    <div class="day-tasks">
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Створити план проєкту</div>
+          <div class="task-desc">Чеклист на 3 дні з усіма задачами</div>
+          <span class="task-tag tag-content">план</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Написати гайд українською (20-30 стор.)</div>
+          <div class="task-desc">Вступ + 10 AI-інструментів + інструкції + чеклист</div>
+          <span class="task-tag tag-content">контент</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Написати 3 варіанти реклами Meta Ads</div>
+          <div class="task-desc">FOMO + соц. доказ + прямий бенефіт, CTA $9.99</div>
+          <span class="task-tag tag-ads">реклама</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Написати гайд англійською</div>
+          <div class="task-desc">Переклад та адаптація для EN-аудиторії</div>
+          <span class="task-tag tag-content">контент</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Написати 3 варіанти реклами англійською</div>
+          <div class="task-desc">Адаптація рекламних текстів для EN</div>
+          <span class="task-tag tag-ads">реклама</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Підготувати email-шаблони</div>
+          <div class="task-desc">Welcome + Follow-up Day+1 + Follow-up Day+3</div>
+          <span class="task-tag tag-content">контент</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card day-2" data-day="2">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-left">
+        <div class="day-badge">D2</div>
+        <div>
+          <div class="day-title">Дизайн та PDF</div>
+          <div class="day-subtitle">Обкладинка, верстка, PDF, лендінг</div>
+        </div>
+      </div>
+      <div class="day-right">
+        <div class="day-counter"><span class="done-count">0</span>/7</div>
+        <div class="day-chevron">&#9656;</div>
+      </div>
+    </div>
+    <div class="day-tasks">
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Дизайн обкладинки PDF</div>
+          <div class="task-desc">Яскрава обкладинка з назвою, "$100", AI-елементами</div>
+          <span class="task-tag tag-design">дизайн</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Зверстати PDF з гайдом (UA)</div>
+          <div class="task-desc">Стильний PDF з обкладинкою, змістом, ілюстраціями</div>
+          <span class="task-tag tag-design">дизайн</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Зверстати PDF з гайдом (EN)</div>
+          <div class="task-desc">Англійська версія PDF</div>
+          <span class="task-tag tag-design">дизайн</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Створити превʼю (перші 3 сторінки)</div>
+          <div class="task-desc">Безкоштовний лід-магніт для залучення</div>
+          <span class="task-tag tag-design">дизайн</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Зробити лендінг (продажна сторінка)</div>
+          <div class="task-desc">Hero + бенефіти + ціна + кнопка купити</div>
+          <span class="task-tag tag-tech">лендінг</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Підключити оплату ($9.99)</div>
+          <div class="task-desc">Monobank / LiqPay / Stripe — кнопка "Купити"</div>
+          <span class="task-tag tag-tech">платіжка</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Thank you page + автоматична доставка PDF</div>
+          <div class="task-desc">Після оплати — миттєве завантаження + email з файлом</div>
+          <span class="task-tag tag-tech">автоматизація</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card day-3" data-day="3">
+    <div class="day-header" onclick="toggleDay(this)">
+      <div class="day-left">
+        <div class="day-badge">D3</div>
+        <div>
+          <div class="day-title">Запуск та продажі</div>
+          <div class="day-subtitle">Meta Ads + аналітика + перші продажі</div>
+        </div>
+      </div>
+      <div class="day-right">
+        <div class="day-counter"><span class="done-count">0</span>/7</div>
+        <div class="day-chevron">&#9656;</div>
+      </div>
+    </div>
+    <div class="day-tasks">
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Створити рекламні креативи (зображення)</div>
+          <div class="task-desc">Банери 1080x1080 + Stories 1080x1920</div>
+          <span class="task-tag tag-ads">реклама</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Налаштувати Meta Pixel на лендінгу</div>
+          <div class="task-desc">Відстеження конверсій: ViewContent, Purchase</div>
+          <span class="task-tag tag-tech">аналітика</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Створити кампанію в Meta Ads</div>
+          <div class="task-desc">Conversions, UA 22-45, інтереси: AI/фріланс/заробіток</div>
+          <span class="task-tag tag-ads">реклама</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Налаштувати email-автоматизацію</div>
+          <div class="task-desc">SendPulse / MailerLite: welcome + 2 follow-up</div>
+          <span class="task-tag tag-tech">автоматизація</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Тест воронки від початку до кінця</div>
+          <div class="task-desc">Клік на рекламу -> лендінг -> оплата -> PDF -> email</div>
+          <span class="task-tag tag-launch">тест</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Запустити рекламу ($10/день)</div>
+          <div class="task-desc">3 варіанти тексту, A/B тест 3 дні</div>
+          <span class="task-tag tag-launch">запуск</span>
+        </div>
+      </div>
+      <div class="task-item" >
+        <div class="task-check">&#10003;</div>
+        <div class="task-info">
+          <div class="task-name">Перші продажі!</div>
+          <div class="task-desc">Моніторинг метрик: CPC, CR, ROAS</div>
+          <span class="task-tag tag-launch">гроші</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MONEY CALCULATOR -->
+<div class="calc-section">
+  <div class="calc-card">
+    <div class="calc-title">Калькулятор прибутку (перший місяць)</div>
+    <div class="calc-row">
+      <span class="label">Ціна гайду</span>
+      <span class="value">$9.99</span>
+    </div>
+    <div class="calc-row">
+      <span class="label">Бюджет на рекламу</span>
+      <span class="value">$300 ($10/день)</span>
+    </div>
+    <div class="calc-row">
+      <span class="label">Очікуваний CPA (вартість продажу)</span>
+      <span class="value">~$2.50</span>
+    </div>
+    <div class="calc-row">
+      <span class="label">Кількість продажів</span>
+      <span class="value">~120 шт</span>
+    </div>
+    <div class="calc-row">
+      <span class="label">Виручка</span>
+      <span class="value">~$1,199</span>
+    </div>
+    <div class="calc-row">
+      <span class="label">Витрати (реклама + сервіси)</span>
+      <span class="value">-$350</span>
+    </div>
+    <div class="calc-row total">
+      <span class="label">Чистий прибуток</span>
+      <span class="value">~$849</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Кнопка Бабло &copy; 2026 &mdash; PDF Sales Funnel Dashboard
+</div>
+
+<script>
+  // --- Init: mark tasks done based on hardcoded completion state ---
+  // This state is updated by the dev (me) when tasks are actually completed.
+  // Tasks are indexed 0-19 across all 3 days.
+  const COMPLETED = [0, 1, 2]; // D1: plan, guide-ua, meta-ads-ua
+
+  function init() {
+    document.querySelectorAll('.task-item').forEach((item, i) => {
+      if (COMPLETED.includes(i)) item.classList.add('checked');
+    });
+    updateProgress();
+  }
+
+  // --- Toggle day expand/collapse ---
+  function toggleDay(header) {
+    header.closest('.day-card').classList.toggle('open');
+  }
+
+  // --- Update progress bar + counters ---
+  function updateProgress() {
+    const all = document.querySelectorAll('.task-item');
+    const done = document.querySelectorAll('.task-item.checked');
+    const total = all.length;
+    const doneCount = done.length;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = doneCount + ' / ' + total + ' задач (' + pct + '%)';
+
+    // Per-day counters
+    document.querySelectorAll('.day-card').forEach(card => {
+      const t = card.querySelectorAll('.task-item').length;
+      const d = card.querySelectorAll('.task-item.checked').length;
+      card.querySelector('.done-count').textContent = d;
+    });
+
+    // Funnel steps
+    const day1 = getDayProgress(1);
+    const day2 = getDayProgress(2);
+    const day3 = getDayProgress(3);
+
+    updateFunnel('fs-content', day1 === 1 ? 'done' : day1 > 0 ? 'active' : 'locked');
+    updateFunnel('fs-design', day2 === 1 ? 'done' : day1 === 1 ? 'active' : 'locked');
+    updateFunnel('fs-landing', day2 === 1 ? 'done' : day2 > 0.5 ? 'active' : 'locked');
+    updateFunnel('fs-ads', day3 > 0.5 ? 'done' : day3 > 0 ? 'active' : 'locked');
+    updateFunnel('fs-money', day3 === 1 ? 'done' : day3 > 0.7 ? 'active' : 'locked');
+
+    // Update goal timeline
+    const banner = document.querySelector('.goal-timeline');
+    if (pct === 100) {
+      banner.textContent = 'ЗАПУЩЕНО!';
+      banner.style.background = 'var(--green)';
+    } else {
+      const remaining = 3 - Math.floor(pct / 33.4);
+      banner.textContent = remaining + ' дн' + (remaining === 1 ? 'і' : 'ів') + ' до запуску';
+    }
+  }
+
+  function getDayProgress(day) {
+    const card = document.querySelector('.day-card[data-day="' + day + '"]');
+    if (!card) return 0;
+    const t = card.querySelectorAll('.task-item').length;
+    const d = card.querySelectorAll('.task-item.checked').length;
+    return t ? d / t : 0;
+  }
+
+  function updateFunnel(id, state) {
+    const el = document.getElementById(id);
+    el.className = 'funnel-step ' + state;
+  }
+
+  init();
+</script>
+</body>
+</html>
